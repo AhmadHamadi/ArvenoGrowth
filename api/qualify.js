@@ -26,7 +26,7 @@ export async function handleQualify(body, req, deps = {}) {
     timeline: clean(body.timeline, 40), name: clean(body.name, 120), business: clean(body.business, 160),
     email: clean(body.email, 200).toLowerCase(), phone: clean(body.phone, 40), zip: clean(body.zip, 10)
   };
-  if (!f.trade || !f.state || !f.crews || !f.name || !f.business) return { status: 400, json: { error: 'Please answer every question and fill in your details.' } };
+  if (!f.trade || !f.state || !f.crews || !f.name) return { status: 400, json: { error: 'Please answer every question and fill in your details.' } };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return { status: 400, json: { error: 'Please enter a valid email address.' } };
   if (!usPhoneDigits(f.phone)) return { status: 400, json: { error: 'Please enter a valid US mobile number.' } };
 
@@ -46,10 +46,12 @@ export async function handleQualify(body, req, deps = {}) {
   let contactId = '';
   try {
     const r = await upsert({
-      firstName, lastName, email: f.email, phone: f.phone, companyName: f.business, state: f.state, postalCode: f.zip,
+      firstName, lastName, email: f.email, phone: f.phone, companyName: f.business || undefined, state: f.state, postalCode: f.zip || undefined,
       tags: [qualified ? 'qualified-lead' : 'unqualified-dec-jan', 'meta-vsl-funnel', ...(consent ? ['sms-consent'] : [])],
       fields: {
         meta_ad_id: adId, meta_campaign_id: clean(t.utm_campaign, 100), meta_fbc: fbc, meta_fbp: fbp,
+        google_gclid: clean(t.gclid, 200), google_gbraid: clean(t.gbraid, 200), google_wbraid: clean(t.wbraid, 200),
+        lead_source: t.gclid || t.gbraid || t.wbraid ? 'google' : (fbclid ? 'meta' : clean(t.utm_source, 40) || 'direct'), funnel_timeline: f.timeline,
         lead_created_date: today(), crew_count: f.crews, trade_type: f.trade, funnel_lead_id: leadId,
         tcpa_consent_timestamp: consent ? now : '', tcpa_consent_ip: consent ? ip : '',
         tcpa_consent_version: consent ? CONSENT_VERSION : '', tcpa_consent_url: consent ? clean(body.pageUrl, 300) : ''
@@ -64,7 +66,7 @@ export async function handleQualify(body, req, deps = {}) {
     const { RESEND_API_KEY, RESEND_FROM, MAIL_TO } = process.env;
     if (RESEND_API_KEY && RESEND_FROM && MAIL_TO) {
       const msg = buildAuditEmail({
-        name: f.name, business: f.business, email: f.email, phone: f.phone, city: `${f.state} ${f.zip}`,
+        name: f.name, business: f.business, email: f.email, phone: f.phone, city: f.zip ? `${f.state} ${f.zip}` : f.state,
         trade: f.trade, service: f.timeline, source: 'contractor-call',
         message: [`Qualified: ${qualified ? 'YES' : 'no'}`, `Crews/trucks: ${f.crews}`, `Ad: ${adId || '-'} · variant ${clean(t.v, 10) || 'default'}`,
           `SMS consent: ${consent ? `yes, ${now}, ${CONSENT_VERSION}` : 'no'}`].join('\n')

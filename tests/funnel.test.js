@@ -49,6 +49,15 @@ test('qualified sends one QualifiedLead with hashed match keys', async () => {
   assert.equal(u.client_user_agent, 'test-agent');
 });
 
+test('no business name or zip still qualifies; gclid stored for Google Ads', async () => {
+  let fields;
+  const out = await handleQualify({ trade: 'hvac', state: 'FL', crews: '4-7', timeline: 'As soon as possible', name: 'Sam', email: 's@x.co', phone: '3055550100', tracking: { gclid: 'G123' } }, req,
+    { sendMetaEvent: async () => {}, ghlUpsert: async (c) => { fields = c.fields; return { id: 'c9' }; } });
+  assert.equal(out.json.qualified, true);
+  assert.equal(fields.google_gclid, 'G123');
+  assert.equal(fields.lead_source, 'google');
+});
+
 test('honeypot is dropped without events', async () => {
   let n = 0;
   const out = await handleQualify({ ...base, website: 'spam' }, req, { sendMetaEvent: async () => { n++; }, ghlUpsert: async () => { n++; return {}; } });

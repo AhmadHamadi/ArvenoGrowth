@@ -1,22 +1,29 @@
-/* /contractor-call: VSL landing page with a four-question gate.
+/* /contractor-call: VSL page with a one-question-at-a-time qualifier.
  *
- * Answers post to /api/qualify, which decides qualification on the server.
- * Qualified → inline Calendly unlocks in place (prefilled, with ad tracking).
- * Unqualified → /free-resources. This file never fires a Meta event; the
- * server sends QualifiedLead and the booking webhook sends Schedule.
+ * Steps: trade → state → crews → timeline → contact. Tapping an option moves on.
+ * If trade/state/crews already rule someone out, they go to /free-resources
+ * without being asked for contact details (no Meta event, no API call).
+ * Otherwise contact details post to /api/qualify, which re-checks on the server,
+ * writes to GHL and sends QualifiedLead to Meta. Then the Calendly calendar
+ * opens in place. This file never fires a Meta pixel event.
  */
 
+const QUALIFYING_STATES = ['TX', 'FL', 'NC', 'GA', 'SC', 'TN', 'AL'];
+const DISQUALIFYING_TRADES = ['commercial-only'];
+
 const HEADLINES = {
-  c1: 'Stop Driving Two Hours for Homeowners Who Just Want a Ballpark.',
-  c2: 'How 2+ Crew Residential Contractors Filter Out Tire-Kickers Before They Hit the Calendar.',
-  c3: 'The 4-Step Lead Filter Built for Established US Residential Contractors.'
+  c1: 'Spend your days on jobs, <em>not ballpark quotes.</em>',
+  c2: 'A calendar full of homeowners <em>ready to hire.</em>',
+  c3: 'Booked estimates, <em>without the tire-kickers.</em>'
 };
 
 const params = new URLSearchParams(window.location.search);
 const variant = (params.get('v') || '').toLowerCase();
+const headline = document.querySelector('#headline');
+if (headline && HEADLINES[variant]) headline.innerHTML = HEADLINES[variant];
 
-// Keep ad tracking for the session so it survives a reload.
-const TRACK_KEYS = ['fbclid', 'ad_id', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'v'];
+// Ad click data, kept for the session. Meta: fbclid. Google: gclid/gbraid/wbraid.
+const TRACK_KEYS = ['fbclid', 'gclid', 'gbraid', 'wbraid', 'ad_id', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'v'];
 const tracking = (() => {
   let saved = {};
   try { saved = JSON.parse(sessionStorage.getItem('ag_tracking') || '{}'); } catch { /* ignore */ }
@@ -24,40 +31,82 @@ const tracking = (() => {
   try { sessionStorage.setItem('ag_tracking', JSON.stringify(saved)); } catch { /* ignore */ }
   return saved;
 })();
-const headline = document.querySelector('#headline');
-if (headline && HEADLINES[variant]) headline.textContent = HEADLINES[variant];
 
-// Setup offer deadline: month-end in Eastern time. December 2026 → Dec 31,
-// January 2027 → Jan 31. After that the offer card hides itself.
+// Offer deadline: month-end, Eastern. Hidden after Jan 31, 2027.
 (function offerDeadline() {
-  const now = new Date();
-  const decEnd = Date.UTC(2027, 0, 1, 4, 59, 59); // Dec 31 2026 11:59:59 p.m. EST
-  const janEnd = Date.UTC(2027, 1, 1, 4, 59, 59); // Jan 31 2027 11:59:59 p.m. EST
-  const date = document.querySelector('#offer-date');
-  if (now.getTime() <= decEnd) return;
-  if (now.getTime() <= janEnd) { if (date) date.textContent = 'January 31, 2027'; return; }
-  document.querySelector('.offer-col')?.setAttribute('hidden', '');
+  const now = Date.now();
+  const decEnd = Date.UTC(2027, 0, 1, 4, 59, 59);
+  const janEnd = Date.UTC(2027, 1, 1, 4, 59, 59);
+  if (now <= decEnd) return;
+  if (now <= janEnd) {
+    document.querySelector('#offer-date').textContent = 'Jan 31';
+    document.querySelector('#offer-date-full').textContent = 'January 31, 2027';
+    return;
+  }
+  document.querySelector('#offer')?.remove();
 })();
 
 const yr = document.querySelector('#yr');
 if (yr) yr.textContent = String(new Date().getFullYear());
 
-// Optional VSL source. Only an https MP4/WebM URL is accepted.
+// Optional VSL video (https only).
 (function mountVsl() {
   const raw = import.meta.env.VITE_VSL_URL?.trim();
   if (!raw) return;
   let url;
   try { url = new URL(raw); } catch { return; }
   if (url.protocol !== 'https:') return;
-  const video = document.createElement('video');
-  video.src = url.href;
-  video.controls = true;
-  video.playsInline = true;
-  video.preload = 'metadata';
+  const video = Object.assign(document.createElement('video'), { src: url.href, controls: true, playsInline: true, preload: 'metadata' });
   document.querySelector('#vsl-empty')?.remove();
   document.querySelector('#vsl')?.append(video);
 })();
 
+/* ---------- stepper ---------- */
+const form = document.querySelector('#quiz');
+const steps = [...form.querySelectorAll('.step')];
+const bars = [...document.querySelectorAll('#progress i')];
+const countEl = document.querySelector('#count');
+const backBtn = document.querySelector('#back');
+const errorEl = document.querySelector('#quiz-error');
+const answers = {};
+let current = 0;
+
+function show(i) {
+  current = i;
+  steps.forEach((s, n) => s.classList.toggle('on', n === i));
+  bars.forEach((b, n) => b.classList.toggle('done', n <= i));
+  countEl.textContent = `Step ${i + 1} of ${steps.length}`;
+  backBtn.hidden = i === 0;
+  if (i === steps.length - 1) setTimeout(() => form.querySelector('input[name=name]')?.focus({ preventScroll: true }), 320);
+}
+
+function ruledOut() {
+  if (answers.trade && DISQUALIFYING_TRADES.includes(answers.trade)) return true;
+  if (answers.state && !QUALIFYING_STATES.includes(answers.state)) return true;
+  if (answers.crews === 'solo') return true;
+  return false;
+}
+
+form.addEventListener('click', (e) => {
+  const btn = e.target.closest('.choice');
+  if (!btn) return;
+  const step = btn.closest('.step');
+  step.querySelectorAll('.choice').forEach((c) => c.classList.toggle('sel', c === btn));
+  answers[step.dataset.key] = btn.dataset.v;
+  if (ruledOut()) { setTimeout(() => window.location.assign('/free-resources'), 180); return; }
+  setTimeout(() => show(Math.min(current + 1, steps.length - 1)), 180);
+});
+
+backBtn.addEventListener('click', () => show(Math.max(current - 1, 0)));
+
+// Mobile sticky button: hide while the form or booking card is on screen.
+const sticky = document.querySelector('#sticky');
+if (sticky && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => sticky.classList.toggle('hide', e.isIntersecting), { threshold: 0.15 })
+    .observe(document.querySelector('#start'));
+}
+
+/* ---------- booking ---------- */
 function calendlyUrl() {
   const raw = import.meta.env.VITE_CALENDLY_URL?.trim();
   if (!raw) return null;
@@ -68,31 +117,32 @@ function calendlyUrl() {
 }
 
 function showBooking(prefill, leadId) {
-  document.querySelector('#quiz-step').hidden = true;
-  const step = document.querySelector('#booking-step');
-  step.hidden = false;
-  step.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelector('#quiz-card').hidden = true;
+  const box = document.querySelector('#booking');
+  box.hidden = false;
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   const slot = document.querySelector('#calendly-slot');
   const fallback = slot.querySelector('.booking-fallback');
   const url = calendlyUrl();
   if (!url) {
-    fallback.textContent = 'Thanks, we have your answers. The scheduler is not available right now, so we will reach out within one business day to set a time.';
+    fallback.textContent = "Thanks, you're in. The calendar isn't loading right now, so we'll reach out within one business day to set a time.";
     return;
   }
   url.searchParams.set('hide_gdpr_banner', '1');
   url.searchParams.set('name', prefill.name);
   url.searchParams.set('email', prefill.email);
   if (prefill.phone) url.searchParams.set('a1', `+${prefill.phone}`);
-  url.searchParams.set('utm_source', 'meta');
-  url.searchParams.set('utm_campaign', (tracking.utm_campaign || tracking.v || variant || 'default').slice(0, 100));
+  const source = tracking.gclid || tracking.gbraid || tracking.wbraid ? 'google' : (tracking.utm_source || 'meta');
+  url.searchParams.set('utm_source', source.slice(0, 50));
+  url.searchParams.set('utm_campaign', (tracking.utm_campaign || variant || 'default').slice(0, 100));
   const adId = tracking.ad_id || tracking.utm_content;
   if (adId) url.searchParams.set('utm_content', adId.slice(0, 100));
   if (tracking.fbclid) url.searchParams.set('utm_term', tracking.fbclid.slice(0, 255));
   if (leadId) url.searchParams.set('salesforce_uuid', leadId);
 
-  fallback.replaceChildren(document.createTextNode('The scheduler is loading. If it does not appear, '));
-  const link = Object.assign(document.createElement('a'), { href: url.href, textContent: 'open the booking page', target: '_blank', rel: 'noopener noreferrer' });
+  fallback.replaceChildren(document.createTextNode('The calendar is loading. If it does not appear, '));
+  const link = Object.assign(document.createElement('a'), { href: url.href, textContent: 'open it here', target: '_blank', rel: 'noopener noreferrer' });
   fallback.append(link, document.createTextNode('.'));
 
   const script = document.createElement('script');
@@ -105,7 +155,6 @@ function showBooking(prefill, leadId) {
   };
   document.head.append(script);
 
-  // Calendly posts a message when the invitee books; send them to /confirmed.
   window.addEventListener('message', (event) => {
     if (event.origin !== 'https://calendly.com') return;
     if (event.data?.event === 'calendly.event_scheduled') {
@@ -115,29 +164,24 @@ function showBooking(prefill, leadId) {
   });
 }
 
-const form = document.querySelector('#quiz');
-const errorEl = document.querySelector('#quiz-error');
-
-form?.addEventListener('submit', async (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
   errorEl.textContent = '';
   const data = Object.fromEntries(new FormData(form));
+  if (!String(data.name || '').trim()) { errorEl.textContent = 'Please add your name.'; return; }
+  const digits = String(data.phone || '').replace(/\D/g, '');
+  if (!(digits.length === 10 || (digits.length === 11 && digits[0] === '1'))) { errorEl.textContent = 'Please add a valid US mobile number.'; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.email || ''))) { errorEl.textContent = 'Please add a valid email.'; return; }
 
-  const missing = ['trade', 'state', 'crews', 'timeline', 'name', 'business', 'email', 'phone', 'zip'].find((k) => !String(data[k] || '').trim());
-  if (missing) { errorEl.textContent = 'Please answer every question and fill in your contact details.'; return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { errorEl.textContent = 'Please enter a valid email address.'; return; }
-  const digits = String(data.phone).replace(/\D/g, '');
-  if (!(digits.length === 10 || (digits.length === 11 && digits[0] === '1'))) { errorEl.textContent = 'Please enter a valid US mobile number.'; return; }
-  if (!/^\d{5}(-\d{4})?$/.test(String(data.zip).trim())) { errorEl.textContent = 'Please enter a 5-digit ZIP code.'; return; }
-
-  const button = form.querySelector('button.go');
+  const button = form.querySelector('.go');
   button.disabled = true;
   let result;
   try {
     const res = await fetch('/api/qualify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...data, smsConsent: data.smsConsent === 'yes', tracking, pageUrl: window.location.href.split('#')[0] })
+      body: JSON.stringify({ ...answers, name: data.name, phone: data.phone, email: data.email, website: data.website,
+        smsConsent: data.smsConsent === 'yes', tracking, pageUrl: window.location.href.split('#')[0] })
     });
     result = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(result.error || 'Something went wrong. Please try again.');
@@ -146,7 +190,6 @@ form?.addEventListener('submit', async (event) => {
     errorEl.textContent = err.message || 'Something went wrong. Please try again.';
     return;
   }
-
   if (!result.qualified) { window.location.assign(result.redirect || '/free-resources'); return; }
   showBooking(result.prefill, result.leadId);
 });
