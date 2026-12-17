@@ -1,26 +1,27 @@
 /* /contractor-call: VSL page with a one-question-at-a-time qualifier.
  *
- * Steps: trade → state → crews → timeline → contact. Tapping an option moves on.
- * If trade/state/crews already rule someone out, they go to /free-resources
+ * Steps: trade → state → monthly revenue → timeline → contact. Tapping an option moves on.
+ * If trade/state/revenue already rule someone out, they go to /free-resources
  * without being asked for contact details (no Meta event, no API call).
  * Otherwise contact details post to /api/qualify, which re-checks on the server,
  * writes to GHL and sends QualifiedLead to Meta. Then the Calendly calendar
  * opens in place. This file never fires a Meta pixel event.
  */
 
+const QUALIFYING_REVENUE = ['10-25k', '25-50k', '50-100k', '100k+'];
 const QUALIFYING_STATES = ['TX', 'FL', 'NC', 'GA', 'SC', 'TN', 'AL'];
 const DISQUALIFYING_TRADES = ['commercial-only'];
 
 const HEADLINES = {
-  c1: 'Spend your days on jobs, <em>not ballpark quotes.</em>',
-  c2: 'A calendar full of homeowners <em>ready to hire.</em>',
-  c3: 'Booked estimates, <em>without the tire-kickers.</em>'
+  c1: 'Spend your days on jobs worth the drive.',
+  c2: 'Booked estimates with homeowners ready to hire.',
+  c3: 'See which ads bring in jobs, then get more of them.'
 };
 
 const params = new URLSearchParams(window.location.search);
 const variant = (params.get('v') || '').toLowerCase();
 const headline = document.querySelector('#headline');
-if (headline && HEADLINES[variant]) headline.innerHTML = HEADLINES[variant];
+if (headline && HEADLINES[variant]) headline.textContent = HEADLINES[variant];
 
 // Ad click data, kept for the session. Meta: fbclid. Google: gclid/gbraid/wbraid.
 const TRACK_KEYS = ['fbclid', 'gclid', 'gbraid', 'wbraid', 'ad_id', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'v'];
@@ -75,7 +76,7 @@ function show(i) {
   current = i;
   steps.forEach((s, n) => s.classList.toggle('on', n === i));
   bars.forEach((b, n) => b.classList.toggle('done', n <= i));
-  countEl.textContent = `Step ${i + 1} of ${steps.length}`;
+  countEl.textContent = `${i + 1} of ${steps.length}`;
   backBtn.hidden = i === 0;
   if (i === steps.length - 1) setTimeout(() => form.querySelector('input[name=name]')?.focus({ preventScroll: true }), 320);
 }
@@ -83,15 +84,15 @@ function show(i) {
 function ruledOut() {
   if (answers.trade && DISQUALIFYING_TRADES.includes(answers.trade)) return true;
   if (answers.state && !QUALIFYING_STATES.includes(answers.state)) return true;
-  if (answers.crews === 'solo') return true;
+  if (answers.revenue && !QUALIFYING_REVENUE.includes(answers.revenue)) return true;
   return false;
 }
 
 form.addEventListener('click', (e) => {
-  const btn = e.target.closest('.choice');
+  const btn = e.target.closest('.opt');
   if (!btn) return;
   const step = btn.closest('.step');
-  step.querySelectorAll('.choice').forEach((c) => c.classList.toggle('sel', c === btn));
+  step.querySelectorAll('.opt').forEach((c) => c.classList.toggle('sel', c === btn));
   answers[step.dataset.key] = btn.dataset.v;
   if (ruledOut()) { setTimeout(() => window.location.assign('/free-resources'), 180); return; }
   setTimeout(() => show(Math.min(current + 1, steps.length - 1)), 180);
@@ -102,7 +103,7 @@ backBtn.addEventListener('click', () => show(Math.max(current - 1, 0)));
 // Mobile sticky button: hide while the form or booking card is on screen.
 const sticky = document.querySelector('#sticky');
 if (sticky && 'IntersectionObserver' in window) {
-  new IntersectionObserver(([e]) => sticky.classList.toggle('hide', e.isIntersecting), { threshold: 0.15 })
+  new IntersectionObserver(([e]) => sticky.classList.toggle('hide', e.isIntersecting), { threshold: 0, rootMargin: '0px 0px -25% 0px' })
     .observe(document.querySelector('#start'));
 }
 

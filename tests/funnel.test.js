@@ -7,17 +7,18 @@ import { handleBooking } from '../api/booking-webhook.js';
 import { handleStage } from '../api/ghl-stage-webhook.js';
 
 const req = { headers: { 'x-forwarded-for': '203.0.113.9', 'user-agent': 'test-agent', cookie: '_fbp=fb.1.1.abc' } };
-const base = { trade: 'roofing', state: 'TX', crews: '2-3', timeline: 'Next 30 days', name: 'Pat Lee', business: 'Lee Roofing', email: 'Pat@Example.com', phone: '(512) 555-0134', zip: '78701', tracking: { fbclid: 'XYZ', ad_id: '123' } };
+const base = { trade: 'roofing', state: 'TX', revenue: '25-50k', timeline: 'Next 30 days', name: 'Pat Lee', business: 'Lee Roofing', email: 'Pat@Example.com', phone: '(512) 555-0134', zip: '78701', tracking: { fbclid: 'XYZ', ad_id: '123' } };
 
-test('gate: residential + 7 states + 2+ crews only', () => {
-  assert.equal(isQualified({ trade: 'roofing', state: 'TX', crews: '2-3' }), true);
-  assert.equal(isQualified({ trade: 'commercial-only', state: 'TX', crews: '2-3' }), false);
-  assert.equal(isQualified({ trade: 'not-a-contractor', state: 'TX', crews: '8+' }), false);
-  assert.equal(isQualified({ trade: 'hvac', state: 'OTHER', crews: '4-7' }), false);
-  assert.equal(isQualified({ trade: 'hvac', state: 'GA', crews: 'solo' }), false);
+test('gate: residential + 7 states + $10k+/month only', () => {
+  assert.equal(isQualified({ trade: 'roofing', state: 'TX', revenue: '10-25k' }), true);
+  assert.equal(isQualified({ trade: 'roofing', state: 'TX', revenue: '100k+' }), true);
+  assert.equal(isQualified({ trade: 'commercial-only', state: 'TX', revenue: '25-50k' }), false);
+  assert.equal(isQualified({ trade: 'hvac', state: 'OTHER', revenue: '50-100k' }), false);
+  assert.equal(isQualified({ trade: 'hvac', state: 'GA', revenue: 'under-10k' }), false);
+  assert.equal(isQualified({ trade: 'hvac', state: 'GA', revenue: '' }), false);
 });
 
-for (const [label, patch] of [['solo', { crews: 'solo' }], ['out of state', { state: 'OTHER' }], ['commercial', { trade: 'commercial-only' }]]) {
+for (const [label, patch] of [['under 10k', { revenue: 'under-10k' }], ['out of state', { state: 'OTHER' }], ['commercial', { trade: 'commercial-only' }]]) {
   test(`unqualified (${label}) never calls Meta`, async () => {
     let metaCalls = 0;
     const out = await handleQualify({ ...base, ...patch }, req, { sendMetaEvent: async () => { metaCalls++; }, ghlUpsert: async () => ({ id: 'c1' }) });
@@ -51,7 +52,7 @@ test('qualified sends one QualifiedLead with hashed match keys', async () => {
 
 test('no business name or zip still qualifies; gclid stored for Google Ads', async () => {
   let fields;
-  const out = await handleQualify({ trade: 'hvac', state: 'FL', crews: '4-7', timeline: 'As soon as possible', name: 'Sam', email: 's@x.co', phone: '3055550100', tracking: { gclid: 'G123' } }, req,
+  const out = await handleQualify({ trade: 'hvac', state: 'FL', revenue: '50-100k', timeline: 'As soon as possible', name: 'Sam', email: 's@x.co', phone: '3055550100', tracking: { gclid: 'G123' } }, req,
     { sendMetaEvent: async () => {}, ghlUpsert: async (c) => { fields = c.fields; return { id: 'c9' }; } });
   assert.equal(out.json.qualified, true);
   assert.equal(fields.google_gclid, 'G123');

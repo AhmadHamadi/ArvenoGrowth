@@ -4,225 +4,288 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#06103a">
-  <title>More booked jobs for your crews | __BRAND_NAME__</title>
-  <meta name="description" content="For residential contractors with 2+ crews. See if you qualify for a free 30-minute call in under a minute.">
+  <meta name="theme-color" content="#071447">
+  <title>Fill your schedule with jobs worth the drive | __BRAND_NAME__</title>
+  <meta name="description" content="Google and Meta ads, fast follow-up and booked estimates for residential contractors. See if you qualify for a free 30-minute call with founder Ahmad Hamadi.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="__SITE_ORIGIN__/contractor-call">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/vsl/roofer-900.webp" imagesrcset="/vsl/roofer-900.webp 900w, /vsl/roofer-1600.webp 1600w" imagesizes="100vw">
   <style>
-    :root{--night:#06103a;--navy:#041a63;--blue:#0f59f5;--sky:#39b8ff;--amber:#f5b800;--ink:#0f1a3a;--muted:#5d6987;--line:#e3e9f4}
+    :root{
+      --night:#071447;--navy:#0b2585;--blue:#0f59f5;--sky:#39b8ff;
+      --amber:#ffb81c;--amber-deep:#e09a00;--paper:#f7f8fb;--ink:#0d1633;--muted:#566181;--line:#dfe5f0;
+      --display:"Archivo",Inter,system-ui,sans-serif;--body:Inter,system-ui,-apple-system,sans-serif;
+    }
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
-    a{color:var(--blue)}
-    .wrap{width:min(1120px,calc(100% - 32px));margin:0 auto}
+    html{scroll-behavior:smooth;scrollbar-color:#9aa6c4 transparent}
+    body{margin:0;font:16px/1.6 var(--body);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+    ::selection{background:var(--amber);color:var(--night)}
+    input{caret-color:var(--blue)}
+    a{color:var(--blue);text-underline-offset:3px}
+    :focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+    .wrap{width:min(1160px,calc(100% - 36px));margin:0 auto}
+    .display{font-family:var(--display);font-stretch:72%;font-weight:850;letter-spacing:-.015em;line-height:.98;text-transform:none}
 
-    /* ---------- hero ---------- */
-    .hero{position:relative;overflow:hidden;color:#fff;background:var(--night);padding:0 0 clamp(36px,6vw,72px)}
-    .hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(circle,#0f59f566 0,#0f59f500 62%);pointer-events:none}
-    .hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(#000,transparent 85%);pointer-events:none}
-    .bar-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:16px 0}
-    .brand{display:flex;align-items:center;gap:9px;color:#fff;font-weight:800;text-decoration:none;letter-spacing:-.01em}
-    .brand img{width:30px;height:30px;border-radius:7px;background:#fff;padding:3px}
-    .pill{padding:6px 12px;border:1px solid #ffffff2e;border-radius:999px;font-size:12.5px;font-weight:600;color:#c9d6ff}
-    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,52px);align-items:start;padding-top:clamp(10px,3vw,34px)}
-    .kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;color:var(--amber);font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-    .kicker::before{content:"";width:22px;height:2px;background:var(--amber)}
-    h1{margin:0;font:800 clamp(36px,5.6vw,62px)/1.02 Manrope,Inter,sans-serif;letter-spacing:-.04em}
-    h1 em{font-style:normal;background:linear-gradient(90deg,var(--sky),#9fdcff);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .sub{margin:16px 0 0;max-width:40ch;color:#c3cdee;font-size:clamp(17px,1.9vw,19.5px)}
-    .vsl{position:relative;margin-top:26px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0b1c5c;border:1px solid #ffffff1f;box-shadow:0 30px 80px #00000066}
-    .vsl video{width:100%;height:100%;display:block;object-fit:cover}
-    .vsl-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 40%,#1b3fa8,#0b1c5c 70%)}
-    .play{width:76px;height:76px;margin:0 auto 12px;border-radius:50%;background:var(--amber);display:grid;place-items:center;box-shadow:0 0 0 12px #f5b80026;animation:pulse 2.4s infinite}
-    .play::after{content:"";margin-left:6px;border-left:22px solid var(--night);border-top:13px solid transparent;border-bottom:13px solid transparent}
-    @keyframes pulse{50%{box-shadow:0 0 0 20px #f5b80010}}
-    .vsl-empty span{font-weight:700;color:#fff}
-    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
-    .chips li{padding:7px 12px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff1f;color:#e5ebff;font-size:13.5px;font-weight:600}
+    /* ---------------- hero ---------------- */
+    .hero{position:relative;isolation:isolate;color:#fff;background:var(--night)}
+    .hero-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:58% 40%}
+    .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071447f2 0%,#071447d9 38%,#07144780 62%,#07144733 100%),linear-gradient(0deg,#071447 0%,#07144700 30%)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:10px;color:#fff;font:800 17px var(--body);text-decoration:none}
+    .brand img{width:32px;height:32px;border-radius:8px;background:#fff;padding:3px}
+    .nav-call{color:#dfe6ff;font-size:14px;font-weight:600;text-decoration:none}
+    .nav-call b{color:#fff}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(12px,3vw,36px) 0 clamp(40px,6vw,80px)}
+    h1{margin:0;font-size:clamp(44px,5.8vw,78px);max-width:13ch;text-wrap:balance}
+    .lede{margin:16px 0 0;max-width:34ch;color:#d9e1fb;font-size:clamp(17.5px,1.9vw,20.5px);line-height:1.5}
+    .vsl{position:relative;margin-top:22px;max-width:560px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b1a55;box-shadow:0 24px 50px -16px #000000a6;border:1px solid #ffffff26}
+    .vsl video{display:block;width:100%;height:100%;object-fit:cover}
+    .vsl-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:16px;width:100%;border:0;background:linear-gradient(135deg,#0b1a55,#0b2585);color:#fff;cursor:default;font:inherit}
+    .play{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--amber);box-shadow:0 8px 18px -8px #00000080}
+    .play::after{content:"";margin-left:5px;border-left:19px solid var(--night);border-top:11px solid transparent;border-bottom:11px solid transparent}
+    .vsl-t{display:flex;flex-direction:column;text-align:left;font:850 22px/1.05 var(--display);font-stretch:80%}
+    .vsl-t small{margin-top:4px;color:#c6d1f3;font:600 13px var(--body)}
+    .host{display:flex;align-items:center;gap:12px;margin-top:28px;padding-top:22px;border-top:1px solid #ffffff2b;max-width:460px}
+    .host-mark{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:var(--amber);color:var(--night);font:900 17px var(--display);font-stretch:90%}
+    .host p{margin:0;color:#c6d1f3;font-size:14.5px;line-height:1.45}
+    .host strong{color:#fff}
 
-    /* ---------- form card ---------- */
-    .card{position:relative;padding:clamp(20px,2.8vw,28px);border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 40px 90px #00000059}
-    .card-top{display:flex;align-items:center;justify-content:space-between;min-height:30px;margin-bottom:10px;font-size:13px;font-weight:700;color:var(--muted)}
-    .back{border:0;background:none;color:var(--blue);font:700 14px Inter,sans-serif;cursor:pointer;padding:4px 0}
-    .back[hidden]{visibility:hidden;display:inline}
-    .progress{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:20px}
-    .progress i{height:5px;border-radius:9px;background:#e7ecf6;transition:background .3s}
-    .progress i.done{background:linear-gradient(90deg,var(--blue),var(--sky))}
+    /* job sheet (form) */
+    .sheet{position:relative;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 28px 60px -12px #00000080,0 2px 6px #0000001f;overflow:hidden}
+    .sheet-head{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:var(--amber);color:var(--night)}
+    .sheet-head b{font:850 15px var(--display);font-stretch:85%;letter-spacing:.04em;text-transform:uppercase}
+    .sheet-head span{font-size:13px;font-weight:700}
+    .sheet-body{padding:22px 22px 20px}
+    .meter{display:flex;gap:4px;margin:0 0 18px}
+    .meter i{flex:1;height:4px;border-radius:4px;background:#e6eaf3;transition:background .35s cubic-bezier(.16,1,.3,1)}
+    .meter i.done{background:var(--navy)}
+    .back{display:inline-flex;align-items:center;gap:6px;margin:-4px 0 10px;padding:4px 0;border:0;background:none;color:var(--muted);font:600 14px var(--body);cursor:pointer}
+    .back:hover{color:var(--blue)}
+    .back[hidden]{display:none}
     .step{display:none}
-    .step.on{display:block;animation:in .3s ease}
-    @keyframes in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
-    .step h2{margin:0 0 16px;color:var(--navy);font:800 clamp(21px,2.4vw,24px)/1.25 Manrope,Inter,sans-serif;letter-spacing:-.02em}
-    .choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-    .choices.one{grid-template-columns:1fr}
-    .choice{display:flex;align-items:center;gap:10px;min-height:54px;padding:11px 13px;border:1.5px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);font:650 15.5px Inter,sans-serif;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .1s,box-shadow .15s}
-    .choice:hover{border-color:var(--blue);box-shadow:0 6px 16px #0f59f51f}
-    .choice:active{transform:scale(.98)}
-    .choice.sel{border-color:var(--blue);background:#eef4ff}
-    .choice .ico{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:9px;background:#f1f5ff;font-size:17px}
-    .choices.one .choice::after{content:"→";margin-left:auto;color:#9aabd0;font-weight:800}
-    .fields{display:grid;gap:11px}
-    .fields input{width:100%;padding:15px 14px;border:1.5px solid #d3dbea;border-radius:12px;font:16px Inter,sans-serif;color:var(--ink)}
-    .fields input::placeholder{color:#8a95b1}
-    .fields input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px #0f59f51f}
-    .consent{display:flex;gap:9px;align-items:flex-start;margin:12px 0 0;font-size:11.5px;line-height:1.45;color:#6b7591}
-    .consent input{margin-top:2px;flex:none;width:16px;height:16px;accent-color:var(--blue)}
-    .go{width:100%;margin-top:14px;padding:17px;border:0;border-radius:13px;background:var(--amber);color:var(--night);font:800 17px Inter,sans-serif;cursor:pointer;box-shadow:0 12px 26px #f5b80055;transition:transform .1s}
-    .go:active{transform:scale(.98)}
-    .go:disabled{opacity:.6;cursor:wait}
-    .err{min-height:18px;margin:8px 0 0;color:#b4232c;font-size:14px;font-weight:600}
-    .safe{margin:6px 0 0;text-align:center;color:var(--muted);font-size:12.5px}
+    .step.on{display:block;animation:in .38s cubic-bezier(.16,1,.3,1)}
+    @keyframes in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+    .q{margin:0 0 16px;color:var(--night);font:850 clamp(24px,2.6vw,29px)/1.08 var(--display);font-stretch:80%;letter-spacing:-.01em}
+    .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .opts.stack{grid-template-columns:1fr}
+    .opt{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:12px 15px;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:600 15.5px var(--body);text-align:left;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s,transform .12s}
+    .opt::after{content:"";flex:none;width:8px;height:8px;border-top:2px solid #a8b3cf;border-right:2px solid #a8b3cf;transform:rotate(45deg);transition:border-color .15s,transform .15s}
+    .opt:hover{border-color:var(--navy);box-shadow:0 8px 18px -10px #0b258566}
+    .opt:hover::after{border-color:var(--navy);transform:translateX(2px) rotate(45deg)}
+    .opt:active{transform:scale(.985)}
+    .opt.sel{border-color:var(--navy);background:#eef2fd}
+    .fields{display:grid;gap:10px}
+    .fields input{width:100%;padding:15px 14px;border:1.5px solid #cfd7e7;border-radius:11px;font:16px var(--body);color:var(--ink);background:#fff}
+    .fields input::placeholder{color:#5c6785}
+    .fields input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 4px #0b25851f}
+    .fields input[aria-invalid=true]{border-color:#c0392b}
+    .consent{display:flex;gap:9px;align-items:flex-start;margin:12px 0 0;font-size:11.5px;line-height:1.45;color:#5f6a88;cursor:pointer}
+    .consent input{margin-top:2px;flex:none;width:16px;height:16px;accent-color:var(--navy)}
+    .go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;padding:17px;border:0;border-radius:12px;background:var(--night);color:#fff;font:800 17px var(--body);cursor:pointer;transition:background .15s,transform .12s}
+    .go:hover{background:var(--navy)}
+    .go:active{transform:scale(.985)}
+    .go:disabled{opacity:.65;cursor:wait}
+    .err{min-height:18px;margin:8px 0 0;color:#b42318;font-size:14px;font-weight:600}
+    .fine{margin:4px 0 0;color:var(--muted);font-size:12.5px;text-align:center}
     .hp{position:absolute;left:-9999px}
-    .booked-h{margin:0 0 4px;color:var(--navy);font:800 23px/1.25 Manrope,Inter,sans-serif}
+    .booked-h{margin:0 0 4px;color:var(--night);font:850 27px/1.05 var(--display);font-stretch:80%}
     .booked-p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
-    #calendly-slot .calendly-inline-widget{width:100%;min-width:280px;height:700px}
-    .booking-fallback{padding:16px;border-radius:12px;background:#f1f5ff}
-    .offer{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#fff8df;border:1px solid #f1d77c;font-size:14px}
-    .offer details{margin-top:4px;font-size:12.5px;color:#5a5032}
-    .offer summary{cursor:pointer;font-weight:700;color:#7a5d00}
+    #calendly-slot .calendly-inline-widget{width:100%;min-width:280px;height:690px}
+    .booking-fallback{padding:16px;border-radius:12px;background:var(--paper)}
+    .offer{margin:12px 0 0;padding:12px 14px;border-radius:11px;background:#fff6dc;border:1px solid #f2d27a;font-size:14px}
+    .offer details{margin-top:4px;font-size:12.5px;color:#584c27}
+    .offer summary{cursor:pointer;font-weight:700;color:#7a5800}
 
-    /* ---------- below the fold ---------- */
-    section{padding:clamp(44px,6vw,80px) 0}
-    .h2{margin:0 0 26px;color:var(--navy);font:800 clamp(26px,3.6vw,38px)/1.12 Manrope,Inter,sans-serif;letter-spacing:-.03em;text-align:center}
-    .wins{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .win{padding:26px;border-radius:18px;background:linear-gradient(180deg,#f5f8ff,#fff);border:1px solid var(--line)}
-    .win .big{display:block;margin-bottom:8px;font:800 22px/1.2 Manrope,Inter,sans-serif;color:var(--navy)}
-    .win p{margin:0;color:var(--muted)}
-    .win .tag{display:inline-block;margin-bottom:14px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:#fff;border:1px solid var(--line)}
-    .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0;padding:0;list-style:none;counter-reset:s}
-    .flow li{position:relative;padding:0 16px;text-align:center;counter-increment:s}
-    .flow li::before{content:counter(s);display:grid;place-items:center;width:48px;height:48px;margin:0 auto 12px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:18px;position:relative;z-index:1}
-    .flow li+li::after{content:"";position:absolute;top:24px;right:50%;width:100%;height:2px;background:linear-gradient(90deg,var(--sky),var(--blue))}
-    .flow b{display:block;color:var(--navy);font-size:17px}
-    .flow span{color:var(--muted);font-size:14.5px}
-    .dark{background:var(--night);color:#fff}
-    .dark .h2{color:#fff}
-    .faq{max-width:720px;margin:0 auto}
-    .faq details{border-bottom:1px solid #ffffff1f;padding:17px 0}
-    .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;font-weight:700;font-size:17px}
+    /* ---------------- proof ---------------- */
+    .proof{padding:clamp(34px,5vw,56px) 0;background:var(--paper);border-bottom:1px solid var(--line)}
+    .proof-row{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);align-items:center}
+    .proof-label{max-width:15ch;color:var(--night);font:850 20px/1.1 var(--display);font-stretch:80%}
+    .client{display:flex;gap:14px;align-items:center}
+    .client img{flex:none;width:64px;height:64px;object-fit:contain;border-radius:12px;background:#fff;border:1px solid var(--line);padding:6px}
+    .client b{display:block;color:var(--night);font-size:15.5px}
+    .client span{display:block;color:var(--muted);font-size:13.5px;line-height:1.4}
+    .proof-note{margin:18px 0 0;color:#566181;font-size:12px}
+
+    /* ---------------- story sections ---------------- */
+    .band{padding:clamp(56px,8vw,112px) 0}
+    .h2{margin:0;color:var(--night);font-size:clamp(36px,5vw,64px);max-width:16ch;text-wrap:balance}
+    .split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,90px);align-items:start}
+    .sub{margin:18px 0 0;max-width:38ch;color:var(--muted);font-size:18px}
+    .chain{margin:0;padding:0;list-style:none;border-top:2px solid var(--night)}
+    .chain li{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+    .chain .n{font:900 40px/1 var(--display);font-stretch:70%;color:var(--blue)}
+    .chain b{display:block;color:var(--night);font-size:19px;margin-bottom:3px}
+    .chain span{color:var(--muted)}
+
+    .call{background:var(--night);color:#fff}
+    .call .h2{color:#fff}
+    .call .sub{color:#c3cdf0}
+    .agenda{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:clamp(34px,5vw,54px);border-radius:16px;overflow:hidden;background:#ffffff1f}
+    .agenda div{padding:clamp(22px,3vw,34px);background:#0b1a55}
+    .agenda .t{display:block;margin-bottom:14px;color:var(--amber);font:850 15px var(--display);font-stretch:85%;letter-spacing:.05em;text-transform:uppercase}
+    .agenda b{display:block;margin-bottom:6px;font-size:19px}
+    .agenda p{margin:0;color:#c3cdf0}
+    .not{margin:28px 0 0;color:#c3cdf0;font-size:15px}
+    .not b{color:#fff}
+
+    .faq{max-width:780px}
+    .faq details{border-bottom:1px solid var(--line);padding:20px 0}
+    .faq summary{display:flex;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;color:var(--night);font-weight:700;font-size:18px}
     .faq summary::-webkit-details-marker{display:none}
-    .faq summary::after{content:"+";color:var(--amber);font-weight:800;font-size:20px;line-height:1}
-    .faq details[open] summary::after{content:"–"}
-    .faq p{margin:10px 0 0;color:#c3cdee}
-    .end{text-align:center;margin-top:34px}
-    .cta{display:inline-block;padding:17px 28px;border-radius:13px;background:var(--amber);color:var(--night);font-weight:800;text-decoration:none;box-shadow:0 12px 26px #f5b80040}
-    footer{padding:22px 0 30px;background:var(--night);color:#8f9cc4;font-size:12px;border-top:1px solid #ffffff14}
-    footer p{margin:0 0 5px}
-    footer a{color:#c3cdee}
+    .faq summary::after{content:"+";flex:none;color:var(--blue);font:800 24px/1 var(--body);transition:transform .2s}
+    .faq details[open] summary::after{transform:rotate(45deg)}
+    .faq p{margin:10px 0 0;max-width:64ch;color:var(--muted)}
 
-    .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none;padding:16px;border-radius:14px;background:var(--amber);color:var(--night);font-weight:800;text-align:center;text-decoration:none;box-shadow:0 14px 34px #0006;transition:transform .25s,opacity .25s}
-    .sticky.hide{transform:translateY(130%);opacity:0}
-    @media(max-width:920px){.sticky{display:block}footer{padding-bottom:90px}}
-    @media(max-width:920px){.hero-grid{grid-template-columns:1fr}.wins{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr;row-gap:28px}.flow li+li::after{display:none}}
-    @media(max-width:520px){.pill{display:none}.choices{grid-template-columns:1fr}.flow{grid-template-columns:1fr}}
-    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    .close{position:relative;isolation:isolate;padding:clamp(64px,9vw,120px) 0;color:#fff;text-align:center;overflow:hidden;background:var(--night)}
+    .close img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 35%;opacity:.35;filter:grayscale(.3)}
+    .close::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#071447cc,#071447f2)}
+    .close .h2{margin:0 auto;color:#fff}
+    .btn{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:18px 28px;border-radius:12px;background:var(--amber);color:var(--night);font:800 17px var(--body);text-decoration:none;box-shadow:0 12px 24px -12px #000000b3;transition:transform .12s,background .15s}
+    .btn:hover{background:#ffc43f}
+    .btn:active{transform:scale(.98)}
+
+    footer{padding:24px 0 34px;background:#050e33;color:#8e9ac2;font-size:12.5px}
+    footer p{margin:0 0 6px}
+    footer a{color:#c9d3f3}
+
+    .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none;padding:16px;border-radius:13px;background:var(--amber);color:var(--night);font:800 16px var(--body);text-align:center;text-decoration:none;box-shadow:0 16px 36px -8px #000a;transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .3s}
+    .sticky.hide{transform:translateY(140%);opacity:0}
+
+    @media(max-width:960px){
+      .hero-grid{grid-template-columns:1fr}
+      .hero::before{background:linear-gradient(180deg,#071447b3 0%,#071447e6 46%,#071447 72%)}
+      .hero-photo{height:72%;object-position:62% 30%}
+      h1{max-width:12ch}
+      .proof-row{grid-template-columns:1fr 1fr}
+      .proof-label{grid-column:1/-1;max-width:none}
+      .split{grid-template-columns:1fr}
+      .agenda{grid-template-columns:1fr}
+      .sticky{display:block}
+      footer{padding-bottom:96px}
+    }
+    @media(max-width:560px){
+      .nav-call{display:none}
+      .opt{min-height:50px;padding:11px 12px;font-size:15px}
+      .proof-row{grid-template-columns:1fr}
+      .chain li{grid-template-columns:48px 1fr}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
   <header class="hero">
-    <div class="wrap bar-top">
-      <a class="brand" href="/"><img src="/arveno-ag-icon.png" alt="" width="30" height="30">__BRAND_NAME__</a>
-      <span class="pill">For contractors with 2+ crews</span>
+    <img class="hero-photo" src="/vsl/roofer-900.webp" srcset="/vsl/roofer-900.webp 900w, /vsl/roofer-1600.webp 1600w" sizes="100vw" alt="A roofer tearing off old shingles on a house" width="1600" height="1067" fetchpriority="high">
+    <div class="wrap nav">
+      <a class="brand" href="/"><img src="/arveno-ag-icon.png" alt="" width="32" height="32">__BRAND_NAME__</a>
+      <a class="nav-call" href="tel:+12894891167">Questions? <b>(289) 489-1167</b></a>
     </div>
 
     <div class="wrap hero-grid">
       <div>
-        <p class="kicker">Residential contractors</p>
-        <h1 id="headline">More booked jobs. <em>Fewer wasted trips.</em></h1>
-        <p class="sub">Serious homeowners on your calendar. Price-shoppers filtered out before you drive.</p>
+        <h1 class="display" id="headline">Fill your schedule with jobs worth the drive.</h1>
+        <p class="lede" id="lede">We run your Google and Meta ads, answer every lead within minutes, and book the serious homeowners straight into your calendar.</p>
         <div class="vsl" id="vsl">
-          <div class="vsl-empty" id="vsl-empty"><div><div class="play"></div><span>Watch: how it works in 60 seconds</span></div></div>
+          <button type="button" class="vsl-empty" id="vsl-empty" aria-label="Video coming soon"><span class="play" aria-hidden="true"></span><span class="vsl-t">Watch how it works<small>60 seconds</small></span></button>
         </div>
-        <ul class="chips">
-          <li>Google + Meta ads</li>
-          <li>Instant follow-up</li>
-          <li>Plugs into your GHL</li>
-        </ul>
+        <div class="host">
+          <span class="host-mark" aria-hidden="true">AH</span>
+          <p><strong>Free 30-minute call with Ahmad Hamadi,</strong> founder of Arveno Growth. You'll talk with him directly, not a sales rep.</p>
+        </div>
       </div>
 
       <div id="start">
-        <div class="card" id="quiz-card">
-          <div class="card-top"><button type="button" class="back" id="back" hidden>← Back</button><span id="count">Step 1 of 5</span></div>
-          <div class="progress" id="progress"><i class="done"></i><i></i><i></i><i></i><i></i></div>
+        <div class="sheet" id="quiz-card">
+          <div class="sheet-head"><b>See if you qualify</b><span id="count">1 of 5</span></div>
+          <div class="sheet-body">
+            <div class="meter" id="progress"><i class="done"></i><i></i><i></i><i></i><i></i></div>
+            <button type="button" class="back" id="back" hidden>← Back</button>
 
-          <form id="quiz" novalidate>
-            <div class="step on" data-key="trade">
-              <h2>What's your trade?</h2>
-              <div class="choices">
-                <button type="button" class="choice" data-v="roofing"><span class="ico">🏠</span>Roofing</button>
-                <button type="button" class="choice" data-v="hvac"><span class="ico">❄️</span>HVAC</button>
-                <button type="button" class="choice" data-v="remodeling"><span class="ico">🛠️</span>Remodeling</button>
-                <button type="button" class="choice" data-v="plumbing"><span class="ico">🚰</span>Plumbing</button>
-                <button type="button" class="choice" data-v="landscaping"><span class="ico">🌿</span>Landscaping</button>
-                <button type="button" class="choice" data-v="electrical"><span class="ico">⚡</span>Electrical</button>
-                <button type="button" class="choice" data-v="concrete"><span class="ico">🧱</span>Concrete / decks</button>
-                <button type="button" class="choice" data-v="other-residential"><span class="ico">🔧</span>Other home service</button>
-                <button type="button" class="choice" data-v="commercial-only"><span class="ico">🏢</span>Commercial only</button>
-                <button type="button" class="choice" data-v="painting"><span class="ico">🎨</span>Painting / siding</button>
+            <form id="quiz" novalidate>
+              <div class="step on" data-key="trade">
+                <p class="q">What kind of work do you do?</p>
+                <div class="opts">
+                  <button type="button" class="opt" data-v="roofing">Roofing</button>
+                  <button type="button" class="opt" data-v="hvac">HVAC</button>
+                  <button type="button" class="opt" data-v="remodeling">Remodeling</button>
+                  <button type="button" class="opt" data-v="plumbing">Plumbing</button>
+                  <button type="button" class="opt" data-v="landscaping">Landscaping</button>
+                  <button type="button" class="opt" data-v="electrical">Electrical</button>
+                  <button type="button" class="opt" data-v="concrete">Concrete &amp; decks</button>
+                  <button type="button" class="opt" data-v="painting">Painting &amp; siding</button>
+                  <button type="button" class="opt" data-v="other-residential">Other home service</button>
+                  <button type="button" class="opt" data-v="commercial-only">Commercial only</button>
+                </div>
               </div>
-            </div>
 
-            <div class="step" data-key="state">
-              <h2>Where do most of your jobs happen?</h2>
-              <div class="choices">
-                <button type="button" class="choice" data-v="TX">Texas</button>
-                <button type="button" class="choice" data-v="FL">Florida</button>
-                <button type="button" class="choice" data-v="NC">North Carolina</button>
-                <button type="button" class="choice" data-v="GA">Georgia</button>
-                <button type="button" class="choice" data-v="SC">South Carolina</button>
-                <button type="button" class="choice" data-v="TN">Tennessee</button>
-                <button type="button" class="choice" data-v="AL">Alabama</button>
-                <button type="button" class="choice" data-v="OTHER">Somewhere else</button>
+              <div class="step" data-key="state">
+                <p class="q">Where are most of your jobs?</p>
+                <div class="opts">
+                  <button type="button" class="opt" data-v="TX">Texas</button>
+                  <button type="button" class="opt" data-v="FL">Florida</button>
+                  <button type="button" class="opt" data-v="NC">North Carolina</button>
+                  <button type="button" class="opt" data-v="GA">Georgia</button>
+                  <button type="button" class="opt" data-v="SC">South Carolina</button>
+                  <button type="button" class="opt" data-v="TN">Tennessee</button>
+                  <button type="button" class="opt" data-v="AL">Alabama</button>
+                  <button type="button" class="opt" data-v="OTHER">Another state</button>
+                </div>
               </div>
-            </div>
 
-            <div class="step" data-key="crews">
-              <h2>How many crews or trucks do you run?</h2>
-              <div class="choices one">
-                <button type="button" class="choice" data-v="solo">Just me / 1 truck</button>
-                <button type="button" class="choice" data-v="2-3">2–3</button>
-                <button type="button" class="choice" data-v="4-7">4–7</button>
-                <button type="button" class="choice" data-v="8+">8+</button>
+              <div class="step" data-key="revenue">
+                <p class="q">Roughly how much does the business bring in each month?</p>
+                <div class="opts stack">
+                  <button type="button" class="opt" data-v="under-10k">Under $10k</button>
+                  <button type="button" class="opt" data-v="10-25k">$10k – $25k</button>
+                  <button type="button" class="opt" data-v="25-50k">$25k – $50k</button>
+                  <button type="button" class="opt" data-v="50-100k">$50k – $100k</button>
+                  <button type="button" class="opt" data-v="100k+">$100k+</button>
+                </div>
               </div>
-            </div>
 
-            <div class="step" data-key="timeline">
-              <h2>When do you want more booked work?</h2>
-              <div class="choices one">
-                <button type="button" class="choice" data-v="As soon as possible">As soon as possible</button>
-                <button type="button" class="choice" data-v="Next 1-3 months">Next 1–3 months</button>
-                <button type="button" class="choice" data-v="Just looking">Just looking</button>
+              <div class="step" data-key="timeline">
+                <p class="q">When do you want more jobs coming in?</p>
+                <div class="opts stack">
+                  <button type="button" class="opt" data-v="As soon as possible">As soon as possible</button>
+                  <button type="button" class="opt" data-v="Next 1-3 months">In the next 1–3 months</button>
+                  <button type="button" class="opt" data-v="Just looking">Just looking for now</button>
+                </div>
               </div>
-            </div>
 
-            <div class="step" data-key="contact">
-              <h2>You're a fit. Where do we send your call details?</h2>
-              <div class="fields">
-                <input name="name" autocomplete="name" maxlength="120" placeholder="Your name" aria-label="Your name" required>
-                <input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="Mobile number" aria-label="Mobile number" required>
-                <input name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" placeholder="Email" aria-label="Email" required>
+              <div class="step" data-key="contact">
+                <p class="q">You qualify. Where should Ahmad send your call details?</p>
+                <div class="fields">
+                  <input name="name" autocomplete="name" maxlength="120" placeholder="Your name" aria-label="Your name" required>
+                  <input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="Mobile number" aria-label="Mobile number" required>
+                  <input name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" placeholder="Email" aria-label="Email" required>
+                </div>
+                <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <label class="consent">
+                  <input type="checkbox" name="smsConsent" value="yes">
+                  <span>Text me reminders about my call. I agree to calls and texts from Arveno Growth (Ahmad Hamadi Consulting Inc.) about my call and its services at this number, including automated messages. Optional, not needed to book. Msg &amp; data rates may apply; frequency varies. Reply STOP, QUIT, END, REVOKE, OPT OUT, CANCEL or UNSUBSCRIBE to opt out, HELP for help. <a href="/terms/" target="_blank">Terms</a> · <a href="/privacy/" target="_blank">Privacy</a></span>
+                </label>
+                <button class="go" type="submit">Pick a call time <span aria-hidden="true">→</span></button>
+                <p class="err" id="quiz-error" role="alert"></p>
+                <p class="fine">We never sell or share your details.</p>
               </div>
-              <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-              <label class="consent">
-                <input type="checkbox" name="smsConsent" value="yes">
-                <span>Text me reminders about my call. I agree to calls and texts from Arveno Growth (Ahmad Hamadi Consulting Inc.) about my call and its services at this number, including automated messages. Optional, not needed to book. Msg &amp; data rates may apply; frequency varies. Reply STOP, QUIT, END, REVOKE, OPT OUT, CANCEL or UNSUBSCRIBE to opt out, HELP for help. <a href="/terms/" target="_blank">Terms</a> · <a href="/privacy/" target="_blank">Privacy</a></span>
-              </label>
-              <button class="go" type="submit">Pick my call time →</button>
-              <p class="err" id="quiz-error" role="alert"></p>
-              <p class="safe">🔒 Your details stay with us.</p>
-            </div>
-          </form>
+            </form>
+          </div>
         </div>
 
-        <div class="card" id="booking" hidden>
-          <p class="booked-h">Pick a time that works</p>
-          <p class="booked-p">30 minutes. Bring two recent leads, names blacked out.</p>
-          <div id="calendly-slot"><p class="booking-fallback">Loading the calendar…</p></div>
-          <div class="offer" id="offer">
-            <strong>Sign by <span id="offer-date">Dec 31</span>, save 40% on setup.</strong>
-            <details><summary>Offer details</summary>
-              <p>40% off the one-time setup fee when you sign by <span id="offer-date-full">December 31, 2026</span>, 11:59 p.m. ET. Monthly fees and ad spend are separate. On eligible plans, if the signed jobs tracked in your CRM from our system haven't covered our monthly fees after your first 3 paid months following setup, we pause our monthly fee and keep working until they do. You pay ad spend directly, keep the agreed budget and CRM tracking active, and reply to leads within 1 business day. Setup fees, ad spend, software and monthly fees already paid are non-refundable. Your written agreement has the exact terms.</p>
-            </details>
+        <div class="sheet" id="booking" hidden>
+          <div class="sheet-head"><b>You're in</b><span>Pick a time</span></div>
+          <div class="sheet-body">
+            <p class="booked-h">Pick a time that works for you</p>
+            <p class="booked-p">30 minutes with Ahmad. Bring two recent leads, names blacked out.</p>
+            <div id="calendly-slot"><p class="booking-fallback">Loading the calendar…</p></div>
+            <div class="offer" id="offer">
+              <strong>Sign by <span id="offer-date">Dec 31</span> and save 40% on setup.</strong>
+              <details><summary>Offer details</summary>
+                <p>40% off the one-time setup fee when you sign by <span id="offer-date-full">December 31, 2026</span>, 11:59 p.m. ET. Monthly fees and ad spend are separate. On eligible plans, if the signed jobs tracked in your CRM from our system haven't covered our monthly fees after your first 3 paid months following setup, we pause our monthly fee and keep working until they do. You pay ad spend directly, keep the agreed budget and CRM tracking active, and reply to leads within 1 business day. Setup fees, ad spend, software and monthly fees already paid are non-refundable. Your written agreement has the exact terms.</p>
+              </details>
+            </div>
           </div>
         </div>
       </div>
@@ -230,51 +293,74 @@
   </header>
 
   <main>
-    <section>
+    <section class="proof" aria-label="Contractors we've worked with">
       <div class="wrap">
-        <h2 class="h2">What you get back</h2>
-        <div class="wins">
-          <div class="win"><span class="tag">📅</span><span class="big">Fuller calendar</span><p>Estimates booked with homeowners who are ready to hire.</p></div>
-          <div class="win"><span class="tag">⏱️</span><span class="big">Hours back each week</span><p>No more driving out for quotes that were never going to close.</p></div>
-          <div class="win"><span class="tag">📊</span><span class="big">Clear numbers</span><p>See which Google and Meta ads turn into signed jobs, right in your GHL.</p></div>
+        <div class="proof-row">
+          <p class="proof-label">Contractors we've worked with</p>
+          <div class="client"><img src="/client-logos/ikad-mechanical.webp" alt="IKAD Mechanical logo" width="64" height="64" loading="lazy"><div><b>IKAD Mechanical</b><span>HVAC · Google Ads and automated follow-up</span></div></div>
+          <div class="client"><img src="/client-logos/tridan-contracting.webp" alt="Tridan Contracting logo" width="64" height="64" loading="lazy"><div><b>Tridan Contracting</b><span>Contracting · Automated lead follow-up</span></div></div>
+          <div class="client"><img src="/client-logos/seven-stones.webp" alt="Seven Stones Landscape logo" width="64" height="64" loading="lazy"><div><b>Seven Stones Landscape</b><span>Landscaping · Landing page and Google Business Profile</span></div></div>
         </div>
+        <p class="proof-note">All three are Ontario, Canada clients. Family connection: Seven Stones Landscape is owned by a relative of Arveno Growth's founder.</p>
       </div>
     </section>
 
-    <section style="background:#f6f9ff;border-top:1px solid var(--line)">
-      <div class="wrap">
-        <h2 class="h2">How it works</h2>
-        <ol class="flow">
-          <li><b>Ads</b><span>Google and Meta, inside your service area</span></li>
-          <li><b>Screen</b><span>Quick questions weed out tire-kickers</span></li>
-          <li><b>Follow up</b><span>Texts and emails go out in minutes</span></li>
-          <li><b>Book</b><span>Qualified estimates land in your GHL</span></li>
+    <section class="band">
+      <div class="wrap split">
+        <div>
+          <h2 class="h2 display">One system, from the ad to the estimate.</h2>
+          <p class="sub">Most contractors don't need more leads. They need the good ones answered fast and the bad ones gone before anyone drives out.</p>
+        </div>
+        <ol class="chain">
+          <li><span class="n">1</span><div><b>Google and Meta ads</b><span>Google catches homeowners searching for your trade. Facebook and Instagram reach them before they start calling around.</span></div></li>
+          <li><span class="n">2</span><div><b>A quick screen</b><span>A few questions on the job, timing and location before anyone gets on your calendar.</span></div></li>
+          <li><span class="n">3</span><div><b>Follow-up in minutes</b><span>Texts and emails go out right away, even when you're on a job.</span></div></li>
+          <li><span class="n">4</span><div><b>Booked and tracked in your GHL</b><span>Estimates land on your calendar, and you can see which ads turned into signed work.</span></div></li>
         </ol>
       </div>
     </section>
 
-    <section class="dark">
+    <section class="band call">
       <div class="wrap">
-        <h2 class="h2">Quick answers</h2>
-        <div class="faq">
-          <details><summary>Is this a sales call?</summary><p>Partly, and we'll say so. Most of it is about your leads and where jobs slip through. If we can help, you'll hear how and what it costs. If not, we'll tell you.</p></details>
-          <details><summary>I've tried ads before. Why is this different?</summary><p>Usually the ads weren't the whole problem. Leads came in, nobody followed up fast, and nothing tracked which ones became jobs. That's the part we fix.</p></details>
-          <details><summary>Who pays for the ads?</summary><p>You do, directly to Google and Meta. Our fee is separate, so you always see what the ads cost.</p></details>
-          <details><summary>Do I sign anything on the call?</summary><p>No. If you go ahead later, you get everything in writing first.</p></details>
+        <h2 class="h2 display">What happens on the call with Ahmad</h2>
+        <p class="sub">Thirty minutes, by phone or Zoom. You'll leave with something useful whether we work together or not.</p>
+        <div class="agenda">
+          <div><span class="t">First 10 min</span><b>Your last few leads</b><p>Bring two, names blacked out. We'll look at where they came from and what happened next.</p></div>
+          <div><span class="t">Next 10 min</span><b>Where jobs slip away</b><p>Slow replies, price-shoppers, ads nobody tracks. We'll find the biggest one.</p></div>
+          <div><span class="t">Last 10 min</span><b>What we'd fix first</b><p>A clear next step. If we can help, Ahmad tells you how and what it costs.</p></div>
         </div>
-        <div class="end"><a class="cta" href="#start" id="cta2">Check if you qualify →</a></div>
+        <p class="not"><b>What we won't do:</b> promise a set number of jobs, or push you to sign anything on the call.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap faq">
+        <h2 class="h2 display" style="margin-bottom:18px">Straight answers</h2>
+        <details><summary>Why do you ask about monthly revenue?</summary><p>We work best with shops already doing at least $10k a month, because there's enough work coming in to tune the system. It's a rough range, and we keep it private.</p></details>
+        <details><summary>I've tried ads before and they didn't work.</summary><p>That's common. Usually the ads weren't the whole problem. Leads came in, nobody called back fast, and nothing tracked which ones became jobs. That's the part we fix.</p></details>
+        <details><summary>Who pays for the ads?</summary><p>You do, directly to Google and Meta. Our fee is separate, so you always see exactly what the ads cost.</p></details>
+        <details><summary>Does this work with GoHighLevel?</summary><p>Yes. Leads, bookings and job outcomes live in your GHL account, so you can see everything in one place.</p></details>
+        <details><summary>Do I have to sign anything on the call?</summary><p>No. If you decide to go ahead later, you'll get everything in writing first.</p></details>
+      </div>
+    </section>
+
+    <section class="close">
+      <img src="/vsl/roofer-900.webp" alt="" width="900" height="600" loading="lazy">
+      <div class="wrap">
+        <h2 class="h2 display">Spend more of your week on jobs that pay.</h2>
+        <a class="btn" href="#start">See if you qualify <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <p>© <span id="yr">2026</span> __BRAND_NAME__ (Ahmad Hamadi Consulting Inc.) · <a href="mailto:__BRAND_EMAIL__">__BRAND_EMAIL__</a> · (289) 489-1167 · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
-      <p>This site is not part of the Facebook website or Meta Platforms, Inc. Not affiliated with Google.</p>
+      <p>© <span id="yr">2026</span> __BRAND_NAME__ (Ahmad Hamadi Consulting Inc.) · <a href="mailto:__BRAND_EMAIL__">__BRAND_EMAIL__</a> · <a href="tel:+12894891167">(289) 489-1167</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
+      <p>Photos are stock images and do not show Arveno Growth clients. This site is not part of the Facebook website or Meta Platforms, Inc., and is not affiliated with Google.</p>
     </div>
   </footer>
 
-  <a class="sticky" href="#start" id="sticky">Check if you qualify · 60 sec →</a>
+  <a class="sticky" href="#start" id="sticky">See if you qualify · 30 seconds →</a>
 
   <script type="module" src="/src/contractor-call.js"></script>
 </body>

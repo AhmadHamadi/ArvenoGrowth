@@ -22,11 +22,11 @@ export async function handleQualify(body, req, deps = {}) {
 
   if (clean(body.website)) return { status: 200, json: { qualified: false, redirect: '/free-resources' } }; // honeypot
   const f = {
-    trade: clean(body.trade, 40), state: clean(body.state, 10).toUpperCase(), crews: clean(body.crews, 10),
+    trade: clean(body.trade, 40), state: clean(body.state, 10).toUpperCase(), revenue: clean(body.revenue, 12),
     timeline: clean(body.timeline, 40), name: clean(body.name, 120), business: clean(body.business, 160),
     email: clean(body.email, 200).toLowerCase(), phone: clean(body.phone, 40), zip: clean(body.zip, 10)
   };
-  if (!f.trade || !f.state || !f.crews || !f.name) return { status: 400, json: { error: 'Please answer every question and fill in your details.' } };
+  if (!f.trade || !f.state || !f.revenue || !f.name) return { status: 400, json: { error: 'Please answer every question and fill in your details.' } };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return { status: 400, json: { error: 'Please enter a valid email address.' } };
   if (!usPhoneDigits(f.phone)) return { status: 400, json: { error: 'Please enter a valid US mobile number.' } };
 
@@ -52,7 +52,7 @@ export async function handleQualify(body, req, deps = {}) {
         meta_ad_id: adId, meta_campaign_id: clean(t.utm_campaign, 100), meta_fbc: fbc, meta_fbp: fbp,
         google_gclid: clean(t.gclid, 200), google_gbraid: clean(t.gbraid, 200), google_wbraid: clean(t.wbraid, 200),
         lead_source: t.gclid || t.gbraid || t.wbraid ? 'google' : (fbclid ? 'meta' : clean(t.utm_source, 40) || 'direct'), funnel_timeline: f.timeline,
-        lead_created_date: today(), crew_count: f.crews, trade_type: f.trade, funnel_lead_id: leadId,
+        lead_created_date: today(), monthly_revenue: f.revenue, trade_type: f.trade, funnel_lead_id: leadId,
         tcpa_consent_timestamp: consent ? now : '', tcpa_consent_ip: consent ? ip : '',
         tcpa_consent_version: consent ? CONSENT_VERSION : '', tcpa_consent_url: consent ? clean(body.pageUrl, 300) : ''
       }
@@ -68,7 +68,7 @@ export async function handleQualify(body, req, deps = {}) {
       const msg = buildAuditEmail({
         name: f.name, business: f.business, email: f.email, phone: f.phone, city: f.zip ? `${f.state} ${f.zip}` : f.state,
         trade: f.trade, service: f.timeline, source: 'contractor-call',
-        message: [`Qualified: ${qualified ? 'YES' : 'no'}`, `Crews/trucks: ${f.crews}`, `Ad: ${adId || '-'} · variant ${clean(t.v, 10) || 'default'}`,
+        message: [`Qualified: ${qualified ? 'YES' : 'no'}`, `Monthly revenue: ${f.revenue}`, `Ad: ${adId || '-'} · variant ${clean(t.v, 10) || 'default'}`,
           `SMS consent: ${consent ? `yes, ${now}, ${CONSENT_VERSION}` : 'no'}`].join('\n')
       });
       await sendViaResend({ apiKey: RESEND_API_KEY, from: RESEND_FROM, to: MAIL_TO, replyTo: f.email,
