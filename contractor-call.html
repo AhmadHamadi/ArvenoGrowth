@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Free 30-minute lead review for residential contractors | __BRAND_NAME__</title>
+  <meta name="description" content="A four-step lead filter for US residential contractors running two or more crews. Answer four quick questions to book a free 30-minute lead review call.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="__SITE_ORIGIN__/contractor-call">
+  <style>
+    :root{--navy:#041a63;--blue:#0f59f5;--sky:#1e9ddd;--ink:#16244a;--muted:#5b6886;--line:#e3e9f4;--pale:#f1f6ff;--ok:#17834a;--bad:#b4232c}
+    *{box-sizing:border-box}
+    body{margin:0;font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff}
+    a{color:var(--blue)}
+    .wrap{width:min(1040px,calc(100% - 32px));margin:0 auto}
+    header.top{padding:18px 0;border-bottom:1px solid var(--line)}
+    header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);text-decoration:none}
+    .brand img{width:34px;height:34px}
+    .top small{color:var(--muted);font-size:13px}
+    .hero{padding:clamp(28px,5vw,56px) 0 24px;background:linear-gradient(#f6f9ff,#fff)}
+    .eyebrow{margin:0 0 12px;color:var(--blue);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    h1{margin:0;max-width:22ch;color:var(--navy);font:800 clamp(30px,5.2vw,50px)/1.08 Manrope,Inter,sans-serif;letter-spacing:-.035em}
+    .lede{max-width:60ch;margin:16px 0 0;color:var(--muted);font-size:clamp(16px,2vw,18.5px)}
+    .vsl{position:relative;margin:28px 0 0;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b1430;box-shadow:0 24px 70px #041a6326}
+    .vsl video,.vsl iframe{width:100%;height:100%;border:0;display:block}
+    .vsl-empty{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#cbd6f2}
+    .vsl-empty strong{display:block;color:#fff;font-size:18px}
+    .ai-badge{position:absolute;top:12px;left:12px;z-index:2;padding:4px 10px;border-radius:999px;background:#000a;color:#fff;font-size:12px;font-weight:700}
+    .vsl-note{margin:10px 0 0;color:var(--muted);font-size:13.5px}
+    section{padding:clamp(28px,5vw,48px) 0}
+    h2{margin:0 0 14px;color:var(--navy);font:800 clamp(24px,3.4vw,32px)/1.2 Manrope,Inter,sans-serif;letter-spacing:-.025em}
+    .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 0;padding:0;list-style:none;counter-reset:s}
+    .steps li{counter-increment:s;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fff}
+    .steps li::before{content:"Step " counter(s);display:block;margin-bottom:6px;color:var(--blue);font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+    .steps b{display:block;color:var(--navy)}
+    .steps span{color:var(--muted);font-size:14.5px}
+    .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+    .card{padding:clamp(20px,3vw,30px);border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 14px 40px #041a630d}
+    .offer{background:var(--pale);border-color:#cfdcf7;box-shadow:none}
+    .offer h3{margin:0 0 12px;color:var(--navy);font-size:19px}
+    .offer ul{margin:0;padding-left:18px}
+    .offer li{margin:0 0 10px}
+    .terms{margin:14px 0 0;padding-top:12px;border-top:1px solid #cfdcf7;color:#43506d;font-size:13.5px;line-height:1.55}
+    .q{margin:0 0 20px;padding:0;border:0}
+    .q legend,.q label.l{display:block;margin-bottom:8px;color:var(--navy);font-weight:700}
+    .opts{display:flex;flex-wrap:wrap;gap:8px}
+    .opts label{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border:1px solid var(--line);border-radius:9px;cursor:pointer;font-size:15px}
+    .opts input{accent-color:var(--blue)}
+    .opts label:has(input:checked){border-color:var(--blue);background:var(--pale)}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .fields label{display:block;font-size:14px;font-weight:600;color:var(--navy)}
+    .fields input,select{width:100%;margin-top:4px;padding:11px 12px;border:1px solid #c9d3e6;border-radius:9px;font:inherit}
+    .consent{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-size:13px;line-height:1.5;color:#43506d}
+    .consent input{margin-top:3px;flex:none}
+    .hp{position:absolute;left:-9999px}
+    button.go{width:100%;padding:15px 18px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:800 17px Inter,sans-serif;cursor:pointer}
+    button.go:disabled{opacity:.6;cursor:wait}
+    .err{min-height:22px;margin:10px 0 0;color:var(--bad);font-size:14px;font-weight:600}
+    #booking-step[hidden]{display:none}
+    #calendly-slot .calendly-inline-widget{width:100%;min-width:280px;height:760px}
+    .booking-fallback{padding:16px;border-radius:10px;background:var(--pale)}
+    .fine{color:var(--muted);font-size:13px}
+    footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+    @media(max-width:860px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.offer-col{order:-1}}
+    @media(max-width:520px){.steps{grid-template-columns:1fr}.fields{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/arveno-ag-icon.png" alt="" width="34" height="34">__BRAND_NAME__</a>
+      <small>For US residential contractors · 2+ crews</small>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Residential contractors · TX · FL · NC · GA · SC · TN · AL</p>
+        <h1 id="headline">Filter Out Ballpark Tire-Kickers Before You Ever Roll a Truck.</h1>
+        <p class="lede">Most residential contractors running two or more crews don't have a lead problem. They have a filter problem. Watch the short video, then answer four quick questions to book a free 30-minute lead review call.</p>
+
+        <div class="vsl" id="vsl">
+          <span class="ai-badge">AI-generated presenter</span>
+          <div class="vsl-empty" id="vsl-empty"><div><strong>Video coming soon</strong>The four steps are written out below.</div></div>
+        </div>
+        <p class="vsl-note">The presenter in this video is AI-generated. You'll talk with our founder, a real person, on the call.</p>
+
+        <div class="card offer offer-col" style="margin-top:22px">
+          <h3>We build the whole lead system for residential contractors</h3>
+          <p style="margin:0 0 14px">A high-converting website, targeted local ads, and automated follow-up that filters out tire-kickers and books qualified estimates on your calendar.</p>
+          <ul>
+            <li><strong><span id="offer-pct">40%</span> off your setup fee</strong> if you sign by <span id="offer-date">December 31, 2026</span>, 11:59 p.m. ET. Monthly fees and ad spend are separate.</li>
+            <li><strong>90-day fee-pause commitment:</strong> on eligible plans, if the signed jobs tracked in the CRM from our system haven't covered our monthly fees after your first 3 paid months following setup, we pause our monthly fee and keep working until they catch up.</li>
+          </ul>
+          <p class="terms">You pay ad spend directly to the ad platform, keep the agreed budget and CRM tracking active, and respond to leads within 1 business day. Setup fees, ad spend, software and monthly fees already paid are non-refundable. Exact terms are in your written agreement.</p>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <h2>The four-step filter we build</h2>
+        <ol class="steps">
+          <li><b>Local ads</b><span>Aimed at homeowners in your service area who need your trade.</span></li>
+          <li><b>A four-question gate</b><span>Scope, timeline and zip code are checked before anyone sees your calendar.</span></li>
+          <li><b>Fast follow-up</b><span>Text and email reach opted-in homeowners while your crews are on a job.</span></li>
+          <li><b>Qualified bookings only</b><span>Only qualified estimates reach your schedule, and only those signals go back to the ad platform.</span></li>
+        </ol>
+        <p class="fine" style="margin-top:14px">We don't promise job counts. We build the system, track what turns into signed work, and show you the numbers.</p>
+      </div>
+    </section>
+
+    <section id="apply" style="background:#fafcff;border-top:1px solid var(--line)">
+      <div class="wrap grid">
+        <div>
+          <div class="card" id="quiz-step">
+            <h2>Four quick questions</h2>
+            <p class="fine" style="margin-top:-6px">Takes about a minute. If it's a fit, you'll pick a time right here.</p>
+            <form id="quiz" novalidate>
+              <fieldset class="q">
+                <legend>1. What residential trade do you run?</legend>
+                <select name="trade" required>
+                  <option value="">Choose one</option>
+                  <option value="roofing">Roofing</option><option value="remodeling">Remodeling / kitchen &amp; bath</option>
+                  <option value="hvac">HVAC</option><option value="plumbing">Plumbing</option><option value="electrical">Electrical</option>
+                  <option value="landscaping">Landscaping / hardscaping</option><option value="concrete">Concrete / paving / decks</option>
+                  <option value="painting">Painting / siding</option><option value="other-residential">Other residential trade</option>
+                  <option value="commercial-only">Commercial only</option><option value="not-a-contractor">I'm not a contractor</option>
+                </select>
+              </fieldset>
+              <fieldset class="q">
+                <legend>2. Which state is your main service area in?</legend>
+                <select name="state" required>
+                  <option value="">Choose one</option>
+                  <option value="TX">Texas</option><option value="FL">Florida</option><option value="NC">North Carolina</option>
+                  <option value="GA">Georgia</option><option value="SC">South Carolina</option><option value="TN">Tennessee</option>
+                  <option value="AL">Alabama</option><option value="OTHER">Another state or Canada</option>
+                </select>
+              </fieldset>
+              <fieldset class="q">
+                <legend>3. How many crews or trucks run on a normal week?</legend>
+                <div class="opts">
+                  <label><input type="radio" name="crews" value="solo" required> Solo / 1 truck</label>
+                  <label><input type="radio" name="crews" value="2-3"> 2–3 crews/trucks</label>
+                  <label><input type="radio" name="crews" value="4-7"> 4–7 crews/trucks</label>
+                  <label><input type="radio" name="crews" value="8+"> 8+ crews/trucks</label>
+                </div>
+              </fieldset>
+              <fieldset class="q">
+                <legend>4. When do you want a fix in place?</legend>
+                <div class="opts">
+                  <label><input type="radio" name="timeline" value="Next 30 days" required> Next 30 days</label>
+                  <label><input type="radio" name="timeline" value="1-3 months"> 1–3 months</label>
+                  <label><input type="radio" name="timeline" value="Just researching"> Just researching</label>
+                </div>
+              </fieldset>
+
+              <div class="fields">
+                <label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
+                <label>Business name<input name="business" autocomplete="organization" required maxlength="160"></label>
+                <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+                <label>Mobile phone<input name="phone" type="tel" autocomplete="tel" required maxlength="40"></label>
+                <label style="grid-column:1/-1">ZIP code of your main service area<input name="zip" inputmode="numeric" autocomplete="postal-code" required maxlength="10"></label>
+              </div>
+              <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+              <label class="consent">
+                <input type="checkbox" name="smsConsent" value="yes">
+                <span>I agree to receive calls and text messages from Arveno Growth (Ahmad Hamadi Consulting Inc.) about my requested call and its services at the number provided, including messages sent with automated technology. Consent is not a condition of any purchase. Message frequency varies; message and data rates may apply. Reply STOP, QUIT, END, REVOKE, OPT OUT, CANCEL or UNSUBSCRIBE to opt out of calls and texts, or HELP for help. See our <a href="/terms/" target="_blank">Terms</a> and <a href="/privacy/" target="_blank">Privacy Policy</a>.</span>
+              </label>
+
+              <button class="go" type="submit">See open times</button>
+              <p class="err" id="quiz-error" role="alert"></p>
+            </form>
+          </div>
+
+          <div class="card" id="booking-step" hidden>
+            <h2>You're a fit. Pick a time.</h2>
+            <p class="fine">Bring two recent leads with the names blacked out. We'll go through how each one reached you and where the filter would have caught it.</p>
+            <div id="calendly-slot"><p class="booking-fallback">Loading the scheduler…</p></div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h3 style="margin:0 0 10px;color:var(--navy)">What happens on the 30-minute call</h3>
+            <ol style="margin:0;padding-left:18px">
+              <li>We look at two of your recent leads (names blacked out) and where the tire-kickers slip in.</li>
+              <li>We map the four-step filter for your trade and service area.</li>
+              <li>You leave with one concrete fix you can run yourself, even if we never work together.</li>
+            </ol>
+            <h3 style="margin:18px 0 8px;color:var(--navy)">What we won't do</h3>
+            <p style="margin:0">Promise a set number of jobs. And there's no revenue question on this page.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p style="margin:0 0 8px">© <span id="yr">2026</span> __BRAND_NAME__ (Ahmad Hamadi Consulting Inc.) · <a href="mailto:__BRAND_EMAIL__">__BRAND_EMAIL__</a> · (289) 489-1167 · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
+      <p style="margin:0 0 8px">Videos on this page use an AI-generated presenter. Your 30-minute call is always with a real person from Arveno Growth.</p>
+      <p style="margin:0">This site is not part of the Facebook website or Meta Platforms, Inc.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/contractor-call.js"></script>
+</body>
+</html>
