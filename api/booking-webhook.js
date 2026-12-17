@@ -2,6 +2,8 @@
  *
  * Calendly invitee.created (signed with CALENDLY_WEBHOOK_SIGNING_KEY), or a GHL
  * booking webhook (X-Webhook-Secret = WEBHOOK_SECRET).
+ * Only ONE provider is accepted (BOOKING_PROVIDER, default "calendly"), so the
+ * same booking can never reach Meta twice under two different event ids.
  * → GHL tag booked-call (the GHL workflow moves the stage and sends reminders)
  * → Meta CAPI Schedule (300 CAD), server only, event_id sched_<invitee uuid>.
  *
@@ -20,8 +22,10 @@ export async function handleBooking({ headers, raw }, deps = {}) {
   let body;
   try { body = JSON.parse(raw || '{}'); } catch { return { status: 400, json: { error: 'Bad JSON' } }; }
 
+  const provider = (process.env.BOOKING_PROVIDER || 'calendly').toLowerCase();
   let booking;
   if (calSig) {
+    if (provider !== 'calendly') return { status: 200, json: { ignored: 'calendly disabled' } };
     if (!verifyCalendlySignature(calSig, raw, process.env.CALENDLY_WEBHOOK_SIGNING_KEY)) return { status: 401, json: { error: 'Bad signature' } };
     if (body.event !== 'invitee.created') return { status: 200, json: { ignored: body.event } };
     const p = body.payload || {};
@@ -31,6 +35,7 @@ export async function handleBooking({ headers, raw }, deps = {}) {
       leadId: tr.salesforce_uuid || '', fbclid: tr.utm_term || '', adId: tr.utm_content || ''
     };
   } else if (secretMatches(headers['x-webhook-secret'], process.env.WEBHOOK_SECRET)) {
+    if (provider !== 'ghl') return { status: 200, json: { ignored: 'ghl booking disabled' } };
     booking = {
       id: String(body.appointmentId || body.calendar?.appointmentId || body.id || ''), name: body.full_name || body.name,
       email: body.email, phone: body.phone, leadId: body.contact_id || body.contactId || '', fbclid: '', adId: ''

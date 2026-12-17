@@ -104,6 +104,28 @@ test('stage webhook needs the secret and maps showed/won', async () => {
   ]);
 });
 
+test('raw body is read from the stream before req.body is touched', async () => {
+  const { Readable } = await import('node:stream');
+  const { readRawBody } = await import('../lib/funnel.js');
+  const req = Readable.from([Buffer.from('{"a":'), Buffer.from('1}')]);
+  let touched = false;
+  Object.defineProperty(req, 'body', { get() { touched = true; return { a: 1 }; } });
+  assert.equal(await readRawBody(req), '{"a":1}');
+  assert.equal(touched, false);
+});
+
+test('GHL booking ignored while Calendly is the provider (no double Schedule)', async () => {
+  process.env.WEBHOOK_SECRET = 'shh'; delete process.env.BOOKING_PROVIDER;
+  let n = 0;
+  const out = await handleBooking({ headers: { 'x-webhook-secret': 'shh' }, raw: JSON.stringify({ appointmentId: 'A1', email: 'a@b.co' }) }, { sendMetaEvent: async () => { n++; }, ghlUpsert: async () => ({}) });
+  assert.equal(out.json.ignored, 'ghl booking disabled');
+  assert.equal(n, 0);
+});
+
+test('external_id is normalized before hashing', () => {
+  assert.deepEqual(buildUserData({ externalId: ' AbC ' }).external_id, [sha256('abc')]);
+});
+
 test('buildUserData skips empty keys', () => {
   const u = buildUserData({ email: 'a@b.co' });
   assert.deepEqual(Object.keys(u).sort(), ['country', 'em']);
