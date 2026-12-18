@@ -139,6 +139,12 @@
     .outcome b{display:block;margin-bottom:6px;font:700 21px/1.25 var(--head);color:var(--navy)}
     .outcome p{margin:0;color:var(--muted)}
 
+    .quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(26px,4vw,40px)}
+    .quote{display:flex;flex-direction:column;gap:14px;margin:0;padding:26px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+    .quote blockquote{flex:1;margin:0;color:var(--ink);font-size:16.5px;line-height:1.6}
+    .quote figcaption{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13.5px}
+    .quote figcaption img{width:44px;height:44px;border-radius:50%;object-fit:contain;padding:4px;border:1px solid var(--line);background:#fff}
+    .quote figcaption b{display:block;color:var(--navy);font-size:15px}
     .promises{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:clamp(28px,4vw,42px)}
     .promise{padding:clamp(24px,3vw,34px);border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
     .promise .tag{display:inline-block;margin-bottom:12px;padding:5px 12px;border-radius:999px;background:var(--pale);color:var(--blue);font-size:12.5px;font-weight:700}
@@ -188,7 +194,7 @@
       .hero-grid{grid-template-columns:1fr}
       .proof-row{grid-template-columns:1fr 1fr}
       .proof-label{grid-column:1/-1;max-width:none}
-      .outcomes,.agenda,.promises{grid-template-columns:1fr}
+      .outcomes,.agenda,.promises,.quotes{grid-template-columns:1fr}
       .chain{grid-template-columns:1fr 1fr;row-gap:30px}
       .chain li::after{display:none}
       .sticky{display:block}
@@ -342,7 +348,19 @@
       </div>
     </section>
 
-    <section class="band tint">
+    <section class="band tint" aria-labelledby="quotes-h">
+      <div class="wrap">
+        <h2 class="h2" id="quotes-h">In their words</h2>
+        <div class="quotes">
+          <figure class="quote"><span class="stars" aria-hidden="true">★★★★★</span><blockquote>“These guys actually understand contractors. Our Google Ads were bleeding money before. Now we are booking high-ticket HVAC jobs at a fraction of the cost per lead. Straight shooters.”</blockquote><figcaption><img src="/client-logos/ikad-mechanical.webp" alt="" width="44" height="44"><span><b>Saif Sabeeh</b>Owner, IKAD Mechanical · HVAC</span></figcaption></figure>
+          <figure class="quote"><span class="stars" aria-hidden="true">★★★★★</span><blockquote>“Arveno Growth rebuilt our landing page, cleaned up our Google Business Profile, and our quote requests jumped within weeks. We can finally see exactly which jobs came from which campaign.”</blockquote><figcaption><img src="/client-logos/seven-stones.webp" alt="" width="44" height="44"><span><b>John Scime</b>Seven Stones Landscape</span></figcaption></figure>
+          <figure class="quote"><span class="stars" aria-hidden="true">★★★★★</span><blockquote>“I was getting reports from my old agency that meant nothing. Arveno Growth showed me the booked jobs and the revenue, not just clicks. The phone is ringing for the right kind of work now.”</blockquote><figcaption><img src="/client-logos/tridan-contracting.webp" alt="" width="44" height="44"><span><b>Danny</b>Tridan Contracting</span></figcaption></figure>
+        </div>
+        <p class="proof-note">Client statements about their own experience, not guarantees of future results. All three are Ontario, Canada clients. Family connection: Seven Stones Landscape is owned by a relative of Arveno Growth's founder.</p>
+      </div>
+    </section>
+
+    <section class="band">
       <div class="wrap">
         <h2 class="h2">What changes when it's running</h2>
         <p class="sub">More of your week on paid work, and less of it chasing people who were never going to hire you.</p>
