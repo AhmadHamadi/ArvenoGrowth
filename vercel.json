@@ -40,6 +40,18 @@
     {
       "source": "/pitch",
       "destination": "/deck.html"
+    },
+    {
+      "source": "/contractor-call",
+      "destination": "/contractor-call.html"
+    },
+    {
+      "source": "/free-resources",
+      "destination": "/free-resources.html"
+    },
+    {
+      "source": "/confirmed",
+      "destination": "/confirmed.html"
     }
   ],
   "headers": [
@@ -137,6 +149,15 @@
   ],
   "functions": {
     "api/lead.js": {
+      "maxDuration": 10
+    },
+    "api/qualify.js": {
+      "maxDuration": 10
+    },
+    "api/booking-webhook.js": {
+      "maxDuration": 10
+    },
+    "api/ghl-stage-webhook.js": {
       "maxDuration": 10
     }
   }
