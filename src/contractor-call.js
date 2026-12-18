@@ -58,9 +58,14 @@ if (yr) yr.textContent = String(new Date().getFullYear());
   let url;
   try { url = new URL(raw); } catch { return; }
   if (url.protocol !== 'https:') return;
-  const video = Object.assign(document.createElement('video'), { src: url.href, controls: true, playsInline: true, preload: 'metadata' });
+  // Always running: autoplays muted on a loop (browsers only allow muted autoplay). Tap to hear it.
+  const video = Object.assign(document.createElement('video'), { src: url.href, autoplay: true, muted: true, loop: true, playsInline: true, preload: 'auto' });
+  video.setAttribute('muted', '');
+  const unmute = Object.assign(document.createElement('button'), { type: 'button', className: 'unmute', textContent: 'Tap for sound' });
+  unmute.addEventListener('click', () => { video.muted = false; video.currentTime = 0; video.play(); unmute.remove(); });
   document.querySelector('#vsl-empty')?.remove();
-  document.querySelector('#vsl')?.append(video);
+  document.querySelector('#vsl')?.append(video, unmute);
+  video.play().catch(() => {});
 })();
 
 /* ---------- stepper ---------- */
