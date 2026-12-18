@@ -26,7 +26,7 @@ export async function handleQualify(body, req, deps = {}) {
     timeline: clean(body.timeline, 40), name: clean(body.name, 120), business: clean(body.business, 160),
     email: clean(body.email, 200).toLowerCase(), phone: clean(body.phone, 40), zip: clean(body.zip, 10)
   };
-  if (!f.trade || !f.state || !f.revenue || !f.name) return { status: 400, json: { error: 'Please answer every question and fill in your details.' } };
+  if (!f.trade || !f.revenue || !f.name) return { status: 400, json: { error: 'Please answer every question and fill in your details.' } };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return { status: 400, json: { error: 'Please enter a valid email address.' } };
   if (!usPhoneDigits(f.phone)) return { status: 400, json: { error: 'Please enter a valid US mobile number.' } };
 
@@ -40,13 +40,16 @@ export async function handleQualify(body, req, deps = {}) {
   const adId = clean(t.ad_id || t.utm_content, 100);
   const { firstName, lastName } = splitName(f.name);
   const qualified = isQualified(f);
+  // Visitor's region from Vercel's IP lookup: informational only (GHL + Meta match key), never a gate.
+  const geoState = f.state || (String(req.headers?.['x-vercel-ip-country'] || '').toUpperCase() === 'US'
+    ? clean(req.headers?.['x-vercel-ip-country-region'], 4).toUpperCase() : '');
   const leadId = crypto.randomUUID();
   const now = new Date().toISOString();
 
   let contactId = '';
   try {
     const r = await upsert({
-      firstName, lastName, email: f.email, phone: f.phone, companyName: f.business || undefined, state: f.state, postalCode: f.zip || undefined,
+      firstName, lastName, email: f.email, phone: f.phone, companyName: f.business || undefined, state: geoState || undefined, postalCode: f.zip || undefined,
       tags: [qualified ? 'qualified-lead' : 'unqualified-dec-jan', 'meta-vsl-funnel', ...(consent ? ['sms-consent'] : [])],
       fields: {
         meta_ad_id: adId, meta_campaign_id: clean(t.utm_campaign, 100), meta_fbc: fbc, meta_fbp: fbp,
@@ -66,7 +69,7 @@ export async function handleQualify(body, req, deps = {}) {
     const { RESEND_API_KEY, RESEND_FROM, MAIL_TO } = process.env;
     if (RESEND_API_KEY && RESEND_FROM && MAIL_TO) {
       const msg = buildAuditEmail({
-        name: f.name, business: f.business, email: f.email, phone: f.phone, city: f.zip ? `${f.state} ${f.zip}` : f.state,
+        name: f.name, business: f.business, email: f.email, phone: f.phone, city: [geoState, f.zip].filter(Boolean).join(' '),
         trade: f.trade, service: f.timeline, source: 'contractor-call',
         message: [`Qualified: ${qualified ? 'YES' : 'no'}`, `Monthly revenue: ${f.revenue}`, `Ad: ${adId || '-'} · variant ${clean(t.v, 10) || 'default'}`,
           `SMS consent: ${consent ? `yes, ${now}, ${CONSENT_VERSION}` : 'no'}`].join('\n')
@@ -84,7 +87,7 @@ export async function handleQualify(body, req, deps = {}) {
   try {
     await send({
       eventName: 'QualifiedLead', eventId: `ql_${externalId}_${today().replace(/-/g, '')}`, value: 100,
-      userData: buildUserData({ email: f.email, phone: f.phone, firstName, lastName, state: f.state, externalId, fbc, fbp, ip, ua }),
+      userData: buildUserData({ email: f.email, phone: f.phone, firstName, lastName, state: geoState, externalId, fbc, fbp, ip, ua }),
       sourceUrl: clean(body.pageUrl, 300) || `${allowedOrigin()}/contractor-call`
     });
   } catch (err) {

@@ -1,7 +1,8 @@
 /* /contractor-call: VSL page with a one-question-at-a-time qualifier.
  *
- * Steps: trade → state → monthly revenue → timeline → contact. Tapping an option moves on.
- * If trade/state/revenue already rule someone out, they go to /free-resources
+ * Steps: trade → monthly revenue → timeline → contact. Tapping an option (or
+ * pressing its number key) moves on. Location comes from ad geo-targeting, so
+ * there is no state question. If trade/revenue already rule someone out, they go to /free-resources
  * without being asked for contact details (no Meta event, no API call).
  * Otherwise contact details post to /api/qualify, which re-checks on the server,
  * writes to GHL and sends QualifiedLead to Meta. Then the Calendly calendar
@@ -65,7 +66,7 @@ if (yr) yr.textContent = String(new Date().getFullYear());
 /* ---------- stepper ---------- */
 const form = document.querySelector('#quiz');
 const steps = [...form.querySelectorAll('.step')];
-const bars = [...document.querySelectorAll('#progress i')];
+const meter = document.querySelector('#meter');
 const countEl = document.querySelector('#count');
 const backBtn = document.querySelector('#back');
 const errorEl = document.querySelector('#quiz-error');
@@ -75,8 +76,8 @@ let current = 0;
 function show(i) {
   current = i;
   steps.forEach((s, n) => s.classList.toggle('on', n === i));
-  bars.forEach((b, n) => b.classList.toggle('done', n <= i));
-  countEl.textContent = `${i + 1} of ${steps.length}`;
+  if (meter) meter.style.width = `${((i + 1) / steps.length) * 100}%`;
+  countEl.textContent = `Step ${i + 1} of ${steps.length}`;
   backBtn.hidden = i === 0;
   if (i === steps.length - 1) setTimeout(() => form.querySelector('input[name=name]')?.focus({ preventScroll: true }), 320);
 }
@@ -99,6 +100,32 @@ form.addEventListener('click', (e) => {
 });
 
 backBtn.addEventListener('click', () => show(Math.max(current - 1, 0)));
+
+// Desktop: number keys pick an option on the current question.
+document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) return;
+  if (document.querySelector('#quiz-card')?.hidden) return;
+  const opt = [...steps[current].querySelectorAll('.opt')].find((o) => o.querySelector('.k')?.textContent === e.key);
+  if (opt) { e.preventDefault(); opt.click(); }
+});
+
+// Format US phone numbers as they're typed: (512) 555-0134.
+const phoneInput = form.querySelector('input[name=phone]');
+phoneInput?.addEventListener('input', () => {
+  let d = phoneInput.value.replace(/\D/g, '');
+  if (d.length === 11 && d[0] === '1') d = d.slice(1);
+  d = d.slice(0, 10);
+  phoneInput.value = d.length > 6 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : d.length > 3 ? `(${d.slice(0, 3)}) ${d.slice(3)}` : d;
+});
+
+// Errors sit under the field they belong to and clear as soon as it's fixed.
+function fieldError(name, message) {
+  const input = form.querySelector(`input[name=${name}]`);
+  const msg = document.querySelector(`#m-${name}`);
+  if (input) input.setAttribute('aria-invalid', message ? 'true' : 'false');
+  if (msg) msg.textContent = message || '';
+}
+['name', 'phone', 'email'].forEach((n) => form.querySelector(`input[name=${n}]`)?.addEventListener('input', () => fieldError(n, '')));
 
 // Mobile sticky button: hide while the form or booking card is on screen.
 const sticky = document.querySelector('#sticky');
@@ -169,13 +196,20 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
   errorEl.textContent = '';
   const data = Object.fromEntries(new FormData(form));
-  if (!String(data.name || '').trim()) { errorEl.textContent = 'Please add your name.'; return; }
   const digits = String(data.phone || '').replace(/\D/g, '');
-  if (!(digits.length === 10 || (digits.length === 11 && digits[0] === '1'))) { errorEl.textContent = 'Please add a valid US mobile number.'; return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.email || ''))) { errorEl.textContent = 'Please add a valid email.'; return; }
+  const problems = {
+    name: String(data.name || '').trim() ? '' : 'Add your name so Ahmad knows who he\'s talking to.',
+    phone: digits.length === 10 || (digits.length === 11 && digits[0] === '1') ? '' : 'Enter a 10-digit US mobile number.',
+    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.email || '')) ? '' : 'Enter an email like you@company.com.'
+  };
+  Object.entries(problems).forEach(([n, m]) => fieldError(n, m));
+  const firstBad = Object.keys(problems).find((n) => problems[n]);
+  if (firstBad) { form.querySelector(`input[name=${firstBad}]`)?.focus(); return; }
 
   const button = form.querySelector('.go');
   button.disabled = true;
+  const label = button.innerHTML;
+  button.textContent = 'Checking…';
   let result;
   try {
     const res = await fetch('/api/qualify', {
@@ -188,6 +222,7 @@ form.addEventListener('submit', async (event) => {
     if (!res.ok) throw new Error(result.error || 'Something went wrong. Please try again.');
   } catch (err) {
     button.disabled = false;
+    button.innerHTML = label;
     errorEl.textContent = err.message || 'Something went wrong. Please try again.';
     return;
   }

@@ -28,6 +28,15 @@ for (const [label, patch] of [['under 10k', { revenue: 'under-10k' }], ['out of 
   });
 }
 
+test('no state on the form still qualifies; Vercel region is used for GHL only', async () => {
+  let up;
+  const { state, ...noState } = base;
+  const out = await handleQualify(noState, { ...req, headers: { ...req.headers, 'x-vercel-ip-country': 'US', 'x-vercel-ip-country-region': 'OH' } },
+    { sendMetaEvent: async () => {}, ghlUpsert: async (c) => { up = c; return { id: 'c9' }; } });
+  assert.equal(out.json.qualified, true);
+  assert.equal(up.state, 'OH');
+});
+
 test('qualified sends one QualifiedLead with hashed match keys', async () => {
   const calls = [];
   const out = await handleQualify({ ...base, smsConsent: true }, req, { sendMetaEvent: async (e) => { calls.push(e); }, ghlUpsert: async () => ({ id: 'contact42' }) });
