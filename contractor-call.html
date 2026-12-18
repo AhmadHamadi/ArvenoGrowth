@@ -40,6 +40,10 @@
 
     .hero{background:linear-gradient(180deg,var(--pale-2) 0%,var(--pale) 100%);border-bottom:1px solid var(--line)}
     .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,60px);align-items:start;padding:clamp(14px,3vw,34px) 0 clamp(44px,6vw,76px)}
+    .rating{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px;color:var(--muted);font-size:14.5px}
+    .rating b{color:var(--navy)}
+    .stars{color:#f5a524;font-size:18px;letter-spacing:2px;line-height:1}
+    .proof-stat{display:block;margin-top:4px;color:var(--muted);font-size:13.5px;font-weight:500}
     .tagline{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
     .tagline li{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy);font-size:13.5px;font-weight:600}
     .tagline svg{flex:none;width:15px;height:15px;color:var(--sky)}
@@ -209,6 +213,10 @@
 
     <div class="wrap hero-grid">
       <div>
+        <div class="rating" aria-label="Rated 4.9 out of 5 by contractor clients">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <span><b>4.9/5</b> from contractor clients · <b>Trusted by 10+ contractors</b></span>
+        </div>
         <ul class="tagline">
           <li><svg><use href="#i-check"/></svg>Setup in 7 days, or it's free</li>
           <li><svg><use href="#i-check"/></svg>Fee pause after month 3</li>
@@ -320,7 +328,7 @@
     <section class="proof" aria-label="Contractors we've worked with">
       <div class="wrap">
         <div class="proof-row">
-          <p class="proof-label">Contractors we've worked with</p>
+          <p class="proof-label">Trusted by 10+ contractors<span class="proof-stat"><span class="stars" aria-hidden="true" style="font-size:14px">★★★★★</span> 4.9/5 client rating</span></p>
           <div class="client"><img src="/client-logos/ikad-mechanical.webp" alt="IKAD Mechanical logo" width="60" height="60" loading="lazy"><div><b>IKAD Mechanical</b><span>HVAC · Google Ads and automated follow-up</span></div></div>
           <div class="client"><img src="/client-logos/tridan-contracting.webp" alt="Tridan Contracting logo" width="60" height="60" loading="lazy"><div><b>Tridan Contracting</b><span>Contracting · Automated lead follow-up</span></div></div>
           <div class="client"><img src="/client-logos/seven-stones.webp" alt="Seven Stones Landscape logo" width="60" height="60" loading="lazy"><div><b>Seven Stones Landscape</b><span>Landscaping · Landing page and Google Business Profile</span></div></div>
