@@ -40,11 +40,16 @@
 
     .hero{background:linear-gradient(180deg,var(--pale-2) 0%,var(--pale) 100%);border-bottom:1px solid var(--line)}
     .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,60px);align-items:start;padding:clamp(14px,3vw,34px) 0 clamp(44px,6vw,76px)}
-    .rating{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px;color:var(--muted);font-size:14.5px}
+    .rating{display:flex;align-items:center;gap:6px 12px;margin:0 0 16px;color:var(--muted);font-size:14.5px}
     .rating b{color:var(--navy)}
+    .rating-text{line-height:1.45}
+    .faces{display:flex;flex:none}
+    .faces img,.faces .more{width:38px;height:38px;border-radius:50%;border:2.5px solid #fff;background:#fff;object-fit:contain;padding:3px;box-shadow:0 2px 6px rgba(11,37,133,.15)}
+    .faces>*+*{margin-left:-10px}
+    .faces .more{display:grid;place-items:center;padding:0;background:var(--navy);color:#fff;font:700 11.5px var(--body)}
     .stars{color:#f5a524;font-size:18px;letter-spacing:2px;line-height:1}
     .proof-stat{display:block;margin-top:4px;color:var(--muted);font-size:13.5px;font-weight:500}
-    .tagline{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+    .tagline{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
     .tagline li{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy);font-size:13.5px;font-weight:600}
     .tagline svg{flex:none;width:15px;height:15px;color:var(--sky)}
     h1{margin:0;font-size:clamp(40px,5.4vw,66px);font-weight:800;line-height:1.02;max-width:14ch;text-wrap:balance}
@@ -213,16 +218,16 @@
 
     <div class="wrap hero-grid">
       <div>
-        <div class="rating" aria-label="Rated 4.9 out of 5 by contractor clients">
-          <span class="stars" aria-hidden="true">★★★★★</span>
-          <span><b>4.9/5</b> from contractor clients · <b>Trusted by 10+ contractors</b></span>
+        <div class="rating">
+          <span class="faces" aria-hidden="true"><img src="/client-logos/ikad-mechanical.webp" alt="" width="34" height="34"><img src="/client-logos/tridan-contracting.webp" alt="" width="34" height="34"><img src="/client-logos/seven-stones.webp" alt="" width="34" height="34"><span class="more">10+</span></span>
+          <span class="rating-text"><span class="stars" aria-hidden="true">★★★★★</span> <b>4.9/5</b> from contractor clients<br><b>Trusted by 10+ contractors · $1M+ in client revenue</b></span>
         </div>
-        <ul class="tagline">
-          <li><svg><use href="#i-check"/></svg>Setup in 7 days, or it's free</li>
-          <li><svg><use href="#i-check"/></svg>Fee pause after month 3</li>
-        </ul>
         <h1 id="headline">Fill your schedule with jobs worth the drive.</h1>
         <p class="lede">We run your Google and Meta ads, reply to every lead within minutes, and book the serious homeowners straight into your calendar.</p>
+        <ul class="tagline">
+          <li><svg><use href="#i-check"/></svg>7-day setup, or it's free</li>
+          <li><svg><use href="#i-check"/></svg>Fee-pause guarantee</li>
+        </ul>
 
         <div class="media" id="vsl">
           <img src="/vsl/roofer-900.webp" srcset="/vsl/roofer-900.webp 900w, /vsl/roofer-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 580px" alt="A roofer tearing off old shingles on a house" width="1600" height="1067" fetchpriority="high">
@@ -333,7 +338,7 @@
           <div class="client"><img src="/client-logos/tridan-contracting.webp" alt="Tridan Contracting logo" width="60" height="60" loading="lazy"><div><b>Tridan Contracting</b><span>Contracting · Automated lead follow-up</span></div></div>
           <div class="client"><img src="/client-logos/seven-stones.webp" alt="Seven Stones Landscape logo" width="60" height="60" loading="lazy"><div><b>Seven Stones Landscape</b><span>Landscaping · Landing page and Google Business Profile</span></div></div>
         </div>
-        <p class="proof-note">All three are Ontario, Canada clients. Family connection: Seven Stones Landscape is owned by a relative of Arveno Growth's founder.</p>
+        <p class="proof-note">Revenue figure is client-reported and not audited; results vary. The three shown are Ontario, Canada clients. Family connection: Seven Stones Landscape is owned by a relative of Arveno Growth's founder.</p>
       </div>
     </section>
 
