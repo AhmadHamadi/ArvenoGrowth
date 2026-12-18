@@ -37,13 +37,13 @@ test('no state on the form still qualifies; Vercel region is used for GHL only',
   assert.equal(up.state, 'OH');
 });
 
-test('qualified sends one QualifiedLead with hashed match keys', async () => {
+test('qualified sends one standard Lead event with hashed match keys', async () => {
   const calls = [];
   const out = await handleQualify({ ...base, smsConsent: true }, req, { sendMetaEvent: async (e) => { calls.push(e); }, ghlUpsert: async () => ({ id: 'contact42' }) });
   assert.equal(out.json.qualified, true);
   assert.equal(calls.length, 1);
   const e = calls[0];
-  assert.equal(e.eventName, 'QualifiedLead');
+  assert.equal(e.eventName, 'Lead');
   assert.equal(e.value, 100);
   assert.match(e.eventId, /^ql_contact42_\d{8}$/);
   const u = e.userData;

@@ -1,6 +1,7 @@
 /* POST /api/qualify: the server-side gate for /contractor-call.
  *
- * Qualified   → GHL upsert (tag qualified-lead) → Meta CAPI QualifiedLead (100 CAD)
+ * Qualified   → GHL upsert (tag qualified-lead) → Meta CAPI standard Lead (100 CAD, qualified only;
+ *               Ahmad 2026-12-17: standard event optimizes better than a custom one)
  *               → { qualified: true, leadId, prefill }
  * Unqualified → GHL upsert (tag unqualified-dec-jan) → { qualified: false, redirect }
  *               No Meta event of any kind is sent for an unqualified lead.
@@ -86,7 +87,7 @@ export async function handleQualify(body, req, deps = {}) {
   const externalId = contactId || leadId;
   try {
     await send({
-      eventName: 'QualifiedLead', eventId: `ql_${externalId}_${today().replace(/-/g, '')}`, value: 100,
+      eventName: 'Lead', eventId: `ql_${externalId}_${today().replace(/-/g, '')}`, value: 100,
       userData: buildUserData({ email: f.email, phone: f.phone, firstName, lastName, state: geoState, externalId, fbc, fbp, ip, ua }),
       sourceUrl: clean(body.pageUrl, 300) || `${allowedOrigin()}/contractor-call`
     });
