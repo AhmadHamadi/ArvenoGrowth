@@ -52,6 +52,26 @@
     {
       "source": "/confirmed",
       "destination": "/confirmed.html"
+    },
+    {
+      "source": "/api/admin/(.*)",
+      "destination": "/api/admin?path=$1"
+    },
+    {
+      "source": "/api/sign/(.*)",
+      "destination": "/api/sign?path=$1"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/sign/(.*)",
+      "destination": "/sign.html"
     }
   ],
   "headers": [
@@ -145,6 +165,32 @@
           "value": "no-store, no-cache, must-revalidate"
         }
       ]
+    },
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/sign(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        }
+      ]
     }
   ],
   "functions": {
@@ -159,6 +205,16 @@
     },
     "api/ghl-stage-webhook.js": {
       "maxDuration": 10
+    },
+    "api/admin.js": {
+      "maxDuration": 30,
+      "includeFiles": "{db/migrations/*.sql,lib/admin/fonts/*.ttf,public/icon-192.png}",
+      "excludeFiles": "node_modules/@electric-sql/**"
+    },
+    "api/sign.js": {
+      "maxDuration": 30,
+      "includeFiles": "{db/migrations/*.sql,lib/admin/fonts/*.ttf,public/icon-192.png}",
+      "excludeFiles": "node_modules/@electric-sql/**"
     }
   }
 }

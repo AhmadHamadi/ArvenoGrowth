@@ -25,3 +25,6 @@ CALENDLY-API-TOKEN.txt
 # Local browser review artifacts
 output/playwright/
 .playwright-cli/
+
+# Local admin portal database, session secret and login
+.data/
