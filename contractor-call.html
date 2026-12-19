@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#0b2585">
   <title>Fill your schedule with jobs worth the drive | __BRAND_NAME__</title>
-  <meta name="description" content="Google and Meta ads, fast follow-up and booked estimates for residential contractors, with setup in 7 days or it's free. See if you qualify for a free 30-minute call with founder Ahmad Hamadi.">
+  <meta name="description" content="Google and Meta ads, fast follow-up and booked estimates for residential contractors. See if you qualify for a free 30-minute call with founder Ahmad Hamadi.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="__SITE_ORIGIN__/contractor-call">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -115,9 +115,6 @@
     .booked-p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
     #calendly-slot .calendly-inline-widget{width:100%;min-width:280px;height:690px}
     .booking-fallback{padding:16px;border-radius:12px;background:var(--pale-2)}
-    .offer{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--pale);border:1px solid var(--line);font-size:14px;color:var(--navy)}
-    .offer details{margin-top:4px;font-size:12.5px;color:var(--muted)}
-    .offer summary{cursor:pointer;font-weight:600;color:var(--blue)}
 
     .proof{padding:clamp(30px,4vw,48px) 0}
     .proof-row{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);align-items:center}
@@ -145,7 +142,7 @@
     .quote figcaption{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13.5px}
     .quote figcaption img{width:44px;height:44px;border-radius:50%;object-fit:contain;padding:4px;border:1px solid var(--line);background:#fff}
     .quote figcaption b{display:block;color:var(--navy);font-size:15px}
-    .promises{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:clamp(28px,4vw,42px)}
+    .promises{max-width:760px;margin-top:clamp(28px,4vw,42px)}
     .promise{padding:clamp(24px,3vw,34px);border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
     .promise .tag{display:inline-block;margin-bottom:12px;padding:5px 12px;border-radius:999px;background:var(--pale);color:var(--blue);font-size:12.5px;font-weight:700}
     .promise h3{margin:0 0 8px;font:800 clamp(24px,2.6vw,30px)/1.15 var(--head);color:var(--navy);letter-spacing:-.02em}
@@ -194,7 +191,7 @@
       .hero-grid{grid-template-columns:1fr}
       .proof-row{grid-template-columns:1fr 1fr}
       .proof-label{grid-column:1/-1;max-width:none}
-      .outcomes,.agenda,.promises,.quotes{grid-template-columns:1fr}
+      .outcomes,.agenda,.quotes{grid-template-columns:1fr}
       .chain{grid-template-columns:1fr 1fr;row-gap:30px}
       .chain li::after{display:none}
       .sticky{display:block}
@@ -231,7 +228,6 @@
         <h1 id="headline">Fill your schedule with jobs worth the drive.</h1>
         <p class="lede">We run your Google and Meta ads, let AI follow-up reply to every lead within minutes, and book the serious homeowners straight into your calendar.</p>
         <ul class="tagline">
-          <li><svg><use href="#i-check"/></svg>7-day setup, or it's free</li>
           <li><svg><use href="#i-check"/></svg>Fee-pause guarantee</li>
         </ul>
 
@@ -323,12 +319,6 @@
             <p class="booked-h">Pick a time that works for you</p>
             <p class="booked-p">30 minutes with Ahmad. Bring two recent leads, names blacked out.</p>
             <div id="calendly-slot"><p class="booking-fallback">Loading the calendar…</p></div>
-            <div class="offer" id="offer">
-              <strong>Sign by <span id="offer-date">Dec 31</span> and save 40% on setup.</strong>
-              <details><summary>Offer details</summary>
-                <p>40% off the one-time setup fee when you sign by <span id="offer-date-full">December 31, 2026</span>, 11:59 p.m. ET. Monthly fees and ad spend are separate. Your written agreement has the exact terms.</p>
-              </details>
-            </div>
           </div>
         </div>
       </div>
@@ -374,23 +364,17 @@
 
     <section class="band">
       <div class="wrap">
-        <h2 class="h2">Two promises, in writing</h2>
-        <p class="sub">If you work with us, these go in your agreement.</p>
+        <h2 class="h2">Our promise, in writing</h2>
+        <p class="sub">On plans that include it, this goes in your agreement.</p>
         <div class="promises">
           <div class="promise">
-            <span class="tag">Promise 1 · Setup</span>
-            <h3>Set up in 7 days, or setup is free.</h3>
-            <p>If we miss the 7-day setup deadline, your setup fee is waived, or refunded if you've already paid it.</p>
-            <ol class="timeline"><li><b>Day 0</b>Agreed start date</li><li><b>Day 7</b>Live, or setup is free</li></ol>
-          </div>
-          <div class="promise">
-            <span class="tag">Promise 2 · Results</span>
+            <span class="tag">Fee-pause guarantee</span>
             <h3>Make back our fees, or stop paying them.</h3>
-            <p>On plans that include it: if the signed jobs tracked in your CRM haven't covered our monthly fees after your first 3 paid months, monthly billing pauses and we keep working until they do.</p>
-            <ol class="timeline"><li><b>Months 1 to 3</b>Billed as normal</li><li><b>End of month 3</b>We compare tracked jobs to fees</li><li><b>Short?</b>Billing pauses, work continues</li></ol>
+            <p>If closed revenue from eligible jobs tracked in your CRM hasn't covered our monthly management fees by the end of your third paid month after setup, monthly billing pauses and we keep working until it does.</p>
+            <ol class="timeline"><li><b>Months 1 to 3</b>Billed as normal</li><li><b>End of month 3</b>We compare tracked closed revenue to fees</li><li><b>Short?</b>Billing pauses, work continues</li></ol>
           </div>
         </div>
-        <p class="terms">The fee pause applies while you keep the agreed ad budget and CRM tracking active, keep accurate job records, give us the access we need, and reply to new leads within one business day. Setup fees, ad spend, taxes, software and other third-party costs don't count toward the target, and fees already paid aren't refunded. Your signed agreement has the full terms and always controls.</p>
+        <p class="terms">Closed revenue is the signed value of eligible jobs, less cancellations and refunds. It isn't profit. The fee pause applies while you keep the agreed ad budget and CRM tracking active, keep accurate job records, give us the access we need, and reply to new leads within one business day. Setup fees, ad spend, taxes, software and other third-party costs don't count toward the target, and fees already paid aren't refunded. Your signed agreement has the full terms and always controls.</p>
       </div>
     </section>
 

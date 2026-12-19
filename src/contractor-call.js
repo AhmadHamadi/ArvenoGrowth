@@ -34,20 +34,6 @@ const tracking = (() => {
   return saved;
 })();
 
-// Offer deadline: month-end, Eastern. Hidden after Jan 31, 2027.
-(function offerDeadline() {
-  const now = Date.now();
-  const decEnd = Date.UTC(2027, 0, 1, 4, 59, 59);
-  const janEnd = Date.UTC(2027, 1, 1, 4, 59, 59);
-  if (now <= decEnd) return;
-  if (now <= janEnd) {
-    document.querySelector('#offer-date').textContent = 'Jan 31';
-    document.querySelector('#offer-date-full').textContent = 'January 31, 2027';
-    return;
-  }
-  document.querySelector('#offer')?.remove();
-})();
-
 const yr = document.querySelector('#yr');
 if (yr) yr.textContent = String(new Date().getFullYear());
 
