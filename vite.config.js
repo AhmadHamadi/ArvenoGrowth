@@ -3,6 +3,7 @@ import { fileURLToPath, URL } from 'node:url';
 import { readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import devApi from './scripts/dev-api-plugin.js';
 
 const brand = JSON.parse(readFileSync(new URL('./src/brand-config.json', import.meta.url), 'utf8'));
 
@@ -32,7 +33,7 @@ function brandVariables() {
 }
 
 export default defineConfig({
-  plugins: [react(), brandVariables(), tailwindcss()],
+  plugins: [devApi(), react(), brandVariables(), tailwindcss()],
   build: {
     rollupOptions: {
       // Multi-page build: the marketing site (index.html), the standalone
@@ -47,6 +48,8 @@ export default defineConfig({
         contractorCall: fileURLToPath(new URL('./contractor-call.html', import.meta.url)),
         freeResources:  fileURLToPath(new URL('./free-resources.html', import.meta.url)),
         confirmed:      fileURLToPath(new URL('./confirmed.html', import.meta.url)),
+        admin:          fileURLToPath(new URL('./admin.html', import.meta.url)),
+        sign:           fileURLToPath(new URL('./sign.html', import.meta.url)),
         services:   fileURLToPath(new URL('./services/index.html', import.meta.url)),
         about:      fileURLToPath(new URL('./about/index.html', import.meta.url)),
         testimonials: fileURLToPath(new URL('./testimonials/index.html', import.meta.url)),
@@ -110,7 +113,8 @@ export default defineConfig({
         '**/node_modules/**',
         '**/dist/**',
         '**/.vercel/**',
-        '**/.git/**'
+        '**/.git/**',
+        '**/.data/**'
       ]
     }
   }
